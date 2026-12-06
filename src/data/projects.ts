@@ -62,6 +62,43 @@ export type Project = {
 // reordering existing ones. Categories and homepage curation control presentation.
 export const projects: Project[] = [
   {
+    slug: "clasenova",
+    title: "ClaseNova",
+    category: "products",
+    summary:
+      "A Spanish (es-MX) lesson-planning platform for teachers in Mexico, turning modular SEP/MCCEMS/PRONI sequences into adaptable weekly plans ready to export to Word or PDF.",
+    cardSummary:
+      "Modular lesson planning for teachers in Mexico: adapt weekly sequences, lock blocks, and export to Word (.docx) or PDF.",
+    year: "2026",
+    tags: ["Web app", "EdTech", "Full-stack"],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Drizzle",
+      "Clerk",
+      "LibreOffice WASM",
+    ],
+    highlights: [
+      "Start from ready-to-adapt weekly sequences aligned to SEP, MCCEMS, and PRONI curricula, then edit, swap, or lock any activity block.",
+      "Move a session or adjust a single class without unraveling the rest of the month, across multi-group weekly and monthly calendars.",
+      "Inspect curriculum alignment inline so every activity shows which learning outcome it serves and where it comes from.",
+      "Export finished plans to Word (.docx) or PDF via LibreOffice WASM, or map fields straight into your school's custom Word template.",
+    ],
+    vision:
+      "Give teachers their weekends back with flexible, curriculum-aligned planning tools that keep the educator in full control of every class.",
+    liveUrl: "https://clasenova.mx/",
+    images: [
+      "/images/projects/clasenova-home.webp",
+      "/images/projects/clasenova-workflow.webp",
+    ],
+    mediaCredit: {
+      label: "Public ClaseNova website screenshots",
+      href: "/images/projects/CREDITS.md",
+    },
+  },
+  {
     slug: "watchslinger",
     title: "Watchslinger",
     category: "products",
@@ -215,10 +252,13 @@ export const projects: Project[] = [
       "Build a richer, connected football experience: a place where live matchdays, tournament history, deeper insights, and the screens around you tell one continuous story of the game.",
     liveUrl: "https://www.scorearc.futbol/en/c/world-cup/2026",
     repoUrl: "https://github.com/mcasillas17/ScoreArc",
-    images: ["/images/projects/scorearc-world-cup.webp"],
+    images: [
+      "/images/projects/scorearc-world-cup.webp",
+      "/images/projects/scorearc-home.webp",
+    ],
     imageFit: "contain",
     mediaCredit: {
-      label: "Live World Cup screenshot",
+      label: "Live ScoreArc World Cup & matchday screenshots",
       href: "/images/projects/CREDITS.md",
     },
   },
@@ -234,9 +274,9 @@ export const projects: Project[] = [
     tags: ["Android", "Fitness", "Open source"],
     stack: ["Kotlin", "Jetpack Compose", "Room", "Coroutines", "Flow"],
     highlights: [
-      "Plan workouts around your equipment and goals, or build reusable routines from a searchable catalog of 302 exercises.",
+      "Plan workouts around your equipment and goals, or build reusable routines from a searchable catalog of 327 exercises.",
       "Log each set with the right fields for reps, weight, assistance, duration, or distance, and keep a rest timer close at hand.",
-      "Follow your workout history, weekly consistency, training volume, and progress over time.",
+      "Follow your workout history, weekly consistency, training volume, four-week programs, and progress over time.",
       "Keep your data on your phone, with your own exports, restore controls, and a fully offline English or Spanish interface.",
     ],
     vision:
@@ -246,6 +286,7 @@ export const projects: Project[] = [
       "/images/projects/wallcrawl-today.webp",
       "/images/projects/wallcrawl-active-workout.webp",
       "/images/projects/wallcrawl-progress.webp",
+      "/images/projects/wallcrawl-exercises.webp",
     ],
     mediaLayout: "portrait",
     mediaCredit: {
@@ -581,7 +622,11 @@ export const projects: Project[] = [
     vision:
       "Bring models, tools, and personal workflows together in a private assistant workspace where you choose the models and stay in control of the actions.",
     repoUrl: "https://github.com/mcasillas17/TuringAgent",
-    images: [],
+    images: ["/images/projects/turingagent-desktop.webp"],
+    mediaCredit: {
+      label: "TuringAgent desktop client screenshot",
+      href: "/images/projects/CREDITS.md",
+    },
     caseStudy: {
       problem:
         "Provide a machine-local assistant stack that can coordinate chat, model routing, tool execution, and human approval without exposing MCP services to the host network.",
@@ -758,7 +803,14 @@ export function getAllSlugs(): string[] {
   return projects.map((p) => p.slug);
 }
 
-export const featuredProjects = ["scorearc", "wallcrawl", "turingcare", "websnag", "turingagent", "watchslinger"].map(
+export const featuredProjects = [
+  "clasenova",
+  "scorearc",
+  "wallcrawl",
+  "turingcare",
+  "websnag",
+  "turingagent",
+].map(
   (slug) => {
     const project = getProject(slug);
     if (!project) throw new Error(`Featured project not found: ${slug}`);

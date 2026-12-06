@@ -1,4 +1,4 @@
-import { Sora, Inter } from "next/font/google";
+import { Sora, Figtree } from "next/font/google";
 
 export const sora = Sora({
   subsets: ["latin"],
@@ -7,9 +7,9 @@ export const sora = Sora({
   display: "swap",
 });
 
-export const inter = Inter({
+export const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-figtree",
   display: "swap",
 });

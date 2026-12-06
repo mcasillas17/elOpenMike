@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sora, inter } from "@/lib/fonts";
+import { sora, figtree } from "@/lib/fonts";
 import { SITE_URL, site, routes } from "@/lib/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${inter.variable}`}
+      className={`${sora.variable} ${figtree.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

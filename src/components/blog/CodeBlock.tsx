@@ -2,6 +2,7 @@
 
 import {
   isValidElement,
+  useEffect,
   useRef,
   useState,
   type ComponentProps,
@@ -51,27 +52,36 @@ function languageFrom(children: ComponentProps<"pre">["children"]) {
 
 export function CodeBlock({ children, className, ...props }: ComponentProps<"pre">) {
   const codeRef = useRef<HTMLPreElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   async function copyCode() {
+    if (timerRef.current) clearTimeout(timerRef.current);
     try {
       await navigator.clipboard.writeText(codeRef.current?.textContent ?? "");
       setCopyState("copied");
+      timerRef.current = setTimeout(() => setCopyState("idle"), 2500);
     } catch {
       setCopyState("error");
     }
   }
 
   return (
-    <div className="code-block-shell relative mb-6 overflow-hidden rounded-xl border border-edge bg-[#0d1117]">
-      <div className="flex min-h-11 items-center justify-between gap-3 border-b border-edge px-3">
-        <span className="font-mono text-xs font-medium text-muted">
+    <div className="code-block-shell relative mb-6 overflow-hidden rounded-[4px] border border-panel-border bg-code-bg">
+      <div className="flex min-h-11 items-center justify-between gap-3 border-b border-white/10 bg-[#131926] px-3.5">
+        <span className="font-mono text-xs font-medium text-[#9eb0cb]">
           {languageFrom(children)}
         </span>
         <button
           type="button"
           onClick={copyCode}
-          className="inline-flex min-h-11 items-center rounded px-2 text-xs font-semibold text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+          className="inline-flex min-h-11 items-center rounded-[4px] px-2 text-xs font-semibold text-[#cbd5e1] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
         >
           {copyState === "copied"
             ? "Copied"
