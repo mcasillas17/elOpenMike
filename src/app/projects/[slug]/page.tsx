@@ -68,8 +68,13 @@ export default async function ProjectDetailPage({
                 </h1>
                 <p className="mt-4 max-w-prose text-base leading-relaxed text-ink/90">{project.summary}</p>
                 {project.tags.length > 0 && (
-                  <p className="mt-4 text-xs font-medium text-muted">
-                    {project.tags.join(" · ")}
+                  <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted">
+                    {project.tags.map((tag, i) => (
+                      <span key={tag} className="inline-flex items-center gap-2">
+                        {i > 0 && <span aria-hidden="true">·</span>}
+                        <span>{tag}</span>
+                      </span>
+                    ))}
                   </p>
                 )}
                 {project.stack.length > 0 && (

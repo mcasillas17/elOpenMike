@@ -18,7 +18,7 @@ export function ProjectPreview({ project }: { project: Project }) {
       const leftScreen = project.images[1];
       const rightScreen = project.images[2];
       return (
-        <div className="relative flex h-full items-end justify-center overflow-hidden px-4 pt-11">
+        <div className="pointer-events-none relative flex h-full items-end justify-center overflow-hidden px-4 pt-11">
           {leftScreen && (
             <div
               aria-hidden="true"
@@ -72,7 +72,7 @@ export function ProjectPreview({ project }: { project: Project }) {
     const domain = hostnameFor(project.liveUrl);
     if (domain) {
       return (
-        <div className="relative flex h-full flex-col justify-end overflow-hidden px-3 pt-12 sm:px-5">
+        <div className="pointer-events-none relative flex h-full flex-col justify-end overflow-hidden px-3 pt-12 sm:px-5">
           <div
             className="flex h-full flex-col overflow-hidden rounded-[4px] border-2 border-panel-border bg-[#0c111d]"
             style={{ boxShadow: "var(--shadow-panel-sm)" }}
