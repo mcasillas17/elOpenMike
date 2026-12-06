@@ -24,7 +24,7 @@ env:
 jobs:
   production:
     name: Production website
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       ARTICLE_PREVIEW: "0"
@@ -58,7 +58,7 @@ jobs:
 
   rich_articles:
     name: Rich article specimen
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     # The opt-in route is prerendered, so both build and browser runner need this.
     # This job's build is never uploaded or used by the deploy job.

@@ -9,8 +9,12 @@ export function Halftone({ opacity = 1 }: Props) {
       className="pointer-events-none absolute inset-0"
       style={{
         backgroundImage:
-          "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.5px)",
-        backgroundSize: "6px 6px",
+          "radial-gradient(var(--halftone-dot) 1.15px, transparent 1.4px)",
+        backgroundSize: "7px 7px",
+        maskImage:
+          "radial-gradient(ellipse 65% 55% at 100% 0%, black 0%, transparent 72%)",
+        WebkitMaskImage:
+          "radial-gradient(ellipse 65% 55% at 100% 0%, black 0%, transparent 72%)",
         opacity,
       }}
     />

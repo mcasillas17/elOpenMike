@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 
-// A minimal, dependency-free image carousel: one slide visible, prev/next
-// controls + dot indicators. Slides translate horizontally (animated only when
-// motion is allowed). Returns null for an empty image list.
+// Dependency-free image carousel with touch swipe, keyboard arrow navigation,
+// Atmospheric Glass floating controls, and accessible slide announcements.
 export function Carousel({
   images,
   altPrefix = "Photo",
@@ -21,10 +20,40 @@ export function Carousel({
 }) {
   const [index, setIndex] = useState(0);
   const statusId = useId();
+  const dragStartX = useRef<number | null>(null);
   const count = images.length;
   if (count === 0) return null;
 
   const go = (to: number) => setIndex((to + count) % count);
+
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (count <= 1) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(index - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(index + 1);
+    }
+  }
+
+  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (count <= 1 || e.pointerType === "mouse") return;
+    dragStartX.current = e.clientX;
+  }
+
+  function onPointerUp(e: PointerEvent<HTMLDivElement>) {
+    if (dragStartX.current === null) return;
+    const deltaX = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(deltaX) >= 40) {
+      go(deltaX < 0 ? index + 1 : index - 1);
+    }
+  }
+
+  function clearDrag() {
+    dragStartX.current = null;
+  }
 
   return (
     <div
@@ -32,11 +61,17 @@ export function Carousel({
       role="group"
       aria-roledescription="carousel"
       aria-label={`${altPrefix} photos`}
+      onKeyDown={onKeyDown}
     >
       <p id={statusId} className="sr-only" role="status" aria-live="polite">
         {altPrefix} photo {index + 1} of {count}
       </p>
-      <div className={`relative ${aspectClassName} overflow-hidden`}>
+      <div
+        className={`relative ${aspectClassName} overflow-hidden touch-pan-y`}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={clearDrag}
+      >
         <div
           className="flex h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
           style={{ transform: `translateX(-${index * 100}%)` }}
@@ -54,7 +89,7 @@ export function Carousel({
                 sizes="(max-width: 640px) 100vw, 40vw"
                 className={
                   imageFit === "contain"
-                    ? "bg-[#0e1320] object-contain"
+                    ? "bg-canvas object-contain"
                     : "object-cover"
                 }
               />
@@ -70,35 +105,56 @@ export function Carousel({
             onClick={() => go(index - 1)}
             aria-label="Previous photo"
             aria-describedby={statusId}
-            className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+            className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
           >
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full border border-edge bg-canvas/70 text-ink backdrop-blur transition-colors hover:bg-surface">‹</span>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#0d111a]/80 text-white backdrop-blur-md transition-colors hover:border-spidey hover:bg-[#0d111a]"
+            >
+              <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12.5 5L7.5 10l5 5" />
+              </svg>
+            </span>
           </button>
           <button
             type="button"
             onClick={() => go(index + 1)}
             aria-label="Next photo"
             aria-describedby={statusId}
-            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
           >
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full border border-edge bg-canvas/70 text-ink backdrop-blur transition-colors hover:bg-surface">›</span>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#0d111a]/80 text-white backdrop-blur-md transition-colors hover:border-spidey hover:bg-[#0d111a]"
+            >
+              <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7.5 5l5 5-5 5" />
+              </svg>
+            </span>
           </button>
-          <div className="absolute inset-x-0 bottom-0 flex justify-center gap-1">
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Go to photo ${i + 1}`}
-                aria-current={i === index}
-                aria-describedby={statusId}
-                className="group flex h-11 w-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
-              >
-                <span aria-hidden="true" className={`h-2 w-2 rounded-full transition-colors ${
-                  i === index ? "bg-web-strong" : "bg-ink/40 group-hover:bg-ink/70"
-                }`} />
-              </button>
-            ))}
+          <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
+            <div className="pointer-events-auto inline-flex items-center rounded-full border border-white/20 bg-[#0d111a]/80 px-1 backdrop-blur-md">
+              {images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Go to photo ${i + 1}`}
+                  aria-current={i === index}
+                  aria-describedby={statusId}
+                  className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full transition-colors ${
+                      i === index
+                        ? "bg-[#38bdf8]"
+                        : "bg-white/50 group-hover:bg-white/85"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </>
       )}

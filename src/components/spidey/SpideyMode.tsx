@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useKonami } from "@/lib/useKonami";
-import { WebCorner } from "@/components/ui/WebCorner";
 
 export function SpideyMode() {
   const [on, setOn] = useState(false);
@@ -39,8 +38,24 @@ export function SpideyMode() {
   useKonami(toggle);
 
   useEffect(() => {
-    function onEvt() { toggle(); }
-    function onKey(e: KeyboardEvent) { if (e.key === "Escape") turnOff(); }
+    if (on) {
+      document.documentElement.dataset.spidey = "on";
+    } else {
+      delete document.documentElement.dataset.spidey;
+    }
+    window.dispatchEvent(new CustomEvent("spidey:state", { detail: on }));
+    return () => {
+      delete document.documentElement.dataset.spidey;
+    };
+  }, [on]);
+
+  useEffect(() => {
+    function onEvt() {
+      toggle();
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") turnOff();
+    }
     window.addEventListener("spidey:toggle", onEvt);
     window.addEventListener("keydown", onKey);
     return () => {
@@ -56,18 +71,47 @@ export function SpideyMode() {
       <div aria-live="polite" className="sr-only">
         {on ? "Web-slinger mode on" : "Web-slinger mode off"}
       </div>
-      {on && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40">
-          <WebCorner className="left-0 top-0" />
-          <WebCorner className="right-0 top-0" />
-          <WebCorner className="bottom-0 left-0" />
-          <WebCorner className="bottom-0 right-0" />
+      {!toast && (
+        <div className="js-only fixed bottom-5 right-5 z-50">
+          <button
+            type="button"
+            aria-label={
+              on
+                ? "Switch to Brand New Day theme"
+                : "Switch to Beyond the Spider-Verse theme"
+            }
+            aria-pressed={on}
+            title={
+              on
+                ? "Beyond the Spider-Verse active — click for Brand New Day"
+                : "Brand New Day active — click for Beyond the Spider-Verse"
+            }
+            onClick={toggle}
+            className={`pressable inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 font-display text-xs font-extrabold tracking-wide text-ink shadow-lg backdrop-blur-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              on
+                ? "border-verse-cyan bg-canvas/90 hover:border-verse-magenta focus-visible:outline-verse-cyan"
+                : "border-panel-border bg-surface/95 hover:border-spidey focus-visible:outline-web"
+            }`}
+            style={{ boxShadow: "var(--shadow-panel-sm)" }}
+          >
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${
+                on ? "bg-verse-magenta" : "bg-spidey"
+              }`}
+            />
+            <span>{on ? "Beyond the Spider-Verse" : "Brand New Day"}</span>
+            {on && <span className="text-muted">· Esc</span>}
+          </button>
         </div>
       )}
       {toast && (
         <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-          <span className="rounded-lg border border-edge bg-surface px-4 py-2 font-display font-bold text-spidey-strong">
-            THWIP! 🕸️
+          <span
+            className="verse-chroma inline-flex items-center gap-2 rounded-[4px] border-2 border-panel-border bg-amber-surface px-5 py-2.5 font-display text-sm font-extrabold tracking-widest text-spidey-strong backdrop-blur-md"
+            style={{ boxShadow: "var(--shadow-panel-crimson)" }}
+          >
+            THWIP!
           </span>
         </div>
       )}

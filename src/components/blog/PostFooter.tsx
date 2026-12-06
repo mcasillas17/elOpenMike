@@ -9,21 +9,19 @@ export function PostFooter({ related }: { related: PostMeta[] }) {
     <footer className="mt-16 border-t border-edge pt-10">
       {related.length > 0 && (
         <section aria-labelledby="related-posts-title">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-web-strong">
-            More on these topics
-          </p>
           <h2
             id="related-posts-title"
-            className="mt-2 font-display text-2xl font-bold text-ink"
+            className="font-display text-2xl font-extrabold tracking-tight text-ink"
           >
             Keep reading
           </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={routes.blogPost(post.slug)}
-                  className="block rounded-xl border border-edge p-4 font-display font-bold text-ink transition-colors hover:border-web hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+                  className="pressable block rounded-[4px] border-2 border-panel-border bg-surface/70 p-4 font-display font-bold text-ink transition-colors hover:border-web-strong hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
+                  style={{ boxShadow: "var(--shadow-panel-sm)" }}
                 >
                   {post.title}
                 </Link>
@@ -33,7 +31,7 @@ export function PostFooter({ related }: { related: PostMeta[] }) {
         </section>
       )}
 
-      <aside className={`${related.length > 0 ? "mt-10" : ""} rounded-2xl border border-edge bg-surface/70 p-6`}>
+      <aside className={`${related.length > 0 ? "mt-10" : ""} rounded-[4px] border-2 border-panel-border bg-surface/70 p-6`}>
         <p className="font-display text-lg font-bold text-ink">
           Written by {site.name}
         </p>
@@ -43,14 +41,14 @@ export function PostFooter({ related }: { related: PostMeta[] }) {
         <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={routes.feed}
-            className="inline-flex min-h-11 items-center rounded-lg border border-edge px-4 text-sm font-medium text-ink hover:border-web hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+            className="pressable inline-flex min-h-11 items-center rounded-[4px] border border-panel-border bg-canvas/80 px-4 text-sm font-medium text-ink transition-colors hover:border-web-strong hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
           >
             Follow via RSS
           </a>
           {email && (
             <a
               href={email}
-              className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-muted hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+              className="inline-flex min-h-11 items-center rounded-[4px] px-4 text-sm font-medium text-muted transition-colors hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
             >
               Send an email
             </a>

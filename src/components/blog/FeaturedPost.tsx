@@ -13,14 +13,17 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
   });
 
   return (
-    <article className="relative border-y border-edge bg-surface/40 p-6 sm:p-8">
-      <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-web-strong">
+    <article
+      className="comic-panel relative rounded-[4px] border-2 border-panel-border bg-surface/80 p-6 ring-1 ring-inset ring-white/10 sm:p-8"
+      style={{ boxShadow: "var(--shadow-panel-md)" }}
+    >
+      <p className="relative text-sm font-semibold text-web-strong">
         Latest
       </p>
-      <h2 className="mt-3 max-w-3xl font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+      <h2 className="mt-2.5 max-w-3xl font-display text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
         <Link
           href={routes.blogPost(post.slug)}
-          className="after:absolute after:inset-0 after:content-[''] hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-web"
+          className="rounded-[4px] after:absolute after:inset-0 after:content-[''] hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-verse-cyan"
         >
           {post.title}
         </Link>
@@ -28,7 +31,7 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
         {post.excerpt}
       </p>
-      <p className="mt-5 text-sm text-muted">
+      <p className="tabular-meta mt-5 text-sm text-muted">
         {dateLabel} · {post.readingMinutes} min read
       </p>
       {post.tags.length > 0 && (
@@ -37,7 +40,7 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
             <Link
               key={tag}
               href={routes.blogTag(tagSlug(tag))}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
             >
               <Tag>{tag}</Tag>
             </Link>
