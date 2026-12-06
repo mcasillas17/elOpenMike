@@ -38,7 +38,7 @@ export function Hero() {
         </div>
 
         {/* Monumental full-width Brand New Day 3D extruded / Spider-Verse chromatic cover title */}
-        <h1 className="relative z-10 mt-6 font-display text-[clamp(3.25rem,9.5vw,7.75rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-ink">
+        <h1 className="relative z-10 mt-6 font-display text-[clamp(2.75rem,9.5vw,7.75rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-ink">
           <span className="block sm:inline">{site.firstName} </span>
           <span className="spidey-extrude">
             {site.lastName}

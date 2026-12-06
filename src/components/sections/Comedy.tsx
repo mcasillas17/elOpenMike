@@ -8,9 +8,9 @@ export function Comedy() {
   const featured = clips[0];
   return (
     <Section id="comedy" title="Stand-up" className="border-t border-edge/60">
-      <div className="grid items-center gap-8 lg:grid-cols-[1.45fr_0.85fr] lg:gap-12">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.45fr_0.85fr] lg:gap-12">
         {featured && (
-          <div>
+          <div className="min-w-0">
             <YouTubeEmbed
               youtubeId={featured.youtubeId}
               title={featured.title}
@@ -18,7 +18,7 @@ export function Comedy() {
             />
           </div>
         )}
-        <div>
+        <div className="min-w-0">
           <p className="text-lg leading-relaxed text-ink/90">
             Away from the keyboard, I write jokes and take them to the mic.
             Here&rsquo;s a featured set from Seattle.

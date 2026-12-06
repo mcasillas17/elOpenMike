@@ -19,18 +19,18 @@ export function Skills() {
               />
               {group.label}
             </h3>
-            <p className="text-sm leading-relaxed text-muted sm:text-base">
+            <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed text-muted sm:text-base">
               {group.items.map((item, i) => (
-                <span key={item}>
+                <li key={item} className="inline-flex items-center gap-2">
                   {i > 0 && (
-                    <span aria-hidden="true" className="mx-2 text-edge">
+                    <span aria-hidden="true" className="text-edge">
                       /
                     </span>
                   )}
                   <span className="text-ink/90">{item}</span>
-                </span>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         ))}
       </div>
