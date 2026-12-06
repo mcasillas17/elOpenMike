@@ -67,4 +67,13 @@ describe("Carousel", () => {
       "object-contain",
     );
   });
+
+  it("navigates slides with ArrowRight and ArrowLeft keys", () => {
+    render(<Carousel images={["/a.jpg", "/b.jpg", "/c.jpg"]} altPrefix="Pic" />);
+    const group = screen.getByRole("group", { name: "Pic photos" });
+    fireEvent.keyDown(group, { key: "ArrowRight" });
+    expect(screen.getByRole("status")).toHaveTextContent("Pic photo 2 of 3");
+    fireEvent.keyDown(group, { key: "ArrowLeft" });
+    expect(screen.getByRole("status")).toHaveTextContent("Pic photo 1 of 3");
+  });
 });

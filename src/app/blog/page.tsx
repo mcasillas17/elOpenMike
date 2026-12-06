@@ -15,14 +15,15 @@ export const metadata: Metadata = metadataFor(
 export default function BlogPage() {
   const posts = getAllPosts();
   return (
-    <Container className="py-20">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-web-strong">
-        Notes &amp; essays
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+    <Container className="py-16 sm:py-20">
+      <div
+        aria-hidden="true"
+        className="mb-3 h-1 w-10 rounded-[2px] bg-gradient-to-r from-spidey to-web-strong"
+      />
+      <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
         Writing
       </h1>
-      <p className="mt-3 max-w-xl text-muted">
+      <p className="mt-3 max-w-xl leading-relaxed text-muted">
         Notes on AI systems, distributed systems, observability — and the
         occasional bit about comedy.
       </p>

@@ -11,7 +11,7 @@ export function Writing() {
   if (posts.length === 0) return null;
 
   return (
-    <Section id="writing" eyebrow="Writing" title="Latest posts">
+    <Section id="writing" title="Latest posts" className="border-t border-edge/60">
       <div className="flex flex-col">
         {posts.map((post) => (
           <PostCard key={post.slug} post={post} headingLevel={3} />

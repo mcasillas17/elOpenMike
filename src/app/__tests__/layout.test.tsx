@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 
 vi.mock("@/lib/fonts", () => ({
   sora: { variable: "font-sora" },
-  inter: { variable: "font-inter" },
+  figtree: { variable: "font-figtree" },
 }));
 
 import RootLayout from "@/app/layout";

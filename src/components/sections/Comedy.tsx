@@ -7,24 +7,31 @@ import { routes } from "@/lib/site";
 export function Comedy() {
   const featured = clips[0];
   return (
-    <Section id="comedy" eyebrow="Comedy" title="Stand-up">
-      <p className="max-w-xl leading-relaxed text-muted">
-        Away from the keyboard, I write jokes and take them to the mic.
-        Here&rsquo;s a featured set from Seattle.
-      </p>
-      {featured && (
-        <div className="mt-6 max-w-2xl">
-          <YouTubeEmbed
-            youtubeId={featured.youtubeId}
-            title={featured.title}
-            posterSrc={featured.posterSrc}
-          />
+    <Section id="comedy" title="Stand-up" className="border-t border-edge/60">
+      <div className="grid items-center gap-8 lg:grid-cols-[1.45fr_0.85fr] lg:gap-12">
+        {featured && (
+          <div>
+            <YouTubeEmbed
+              youtubeId={featured.youtubeId}
+              title={featured.title}
+              posterSrc={featured.posterSrc}
+            />
+          </div>
+        )}
+        <div>
+          <p className="text-lg leading-relaxed text-ink/90">
+            Away from the keyboard, I write jokes and take them to the mic.
+            Here&rsquo;s a featured set from Seattle.
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            Live stage sets, crowd work, and stories from the Northwest open-mic circuit.
+          </p>
+          <div className="mt-7">
+            <LinkButton href={routes.comedy} variant="secondary">
+              Watch more →
+            </LinkButton>
+          </div>
         </div>
-      )}
-      <div className="mt-8">
-        <LinkButton href={routes.comedy} variant="secondary">
-          Watch more →
-        </LinkButton>
       </div>
     </Section>
   );

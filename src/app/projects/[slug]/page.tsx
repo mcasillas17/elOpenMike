@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -16,18 +15,6 @@ import { ProjectWriting } from "@/components/projects/ProjectWriting";
 import { getProject, getAllSlugs, projects } from "@/data/projects";
 import { getTint } from "@/lib/projectVisuals";
 import { routes, metadataFor } from "@/lib/site";
-
-function accentedTitle(title: string): ReactNode {
-  const parts = title.split(" ");
-  if (parts.length < 2) return title;
-  const last = parts[parts.length - 1];
-  const rest = parts.slice(0, -1).join(" ");
-  return (
-    <>
-      {rest} <span className="text-spidey-strong">{last}</span>
-    </>
-  );
-}
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -63,37 +50,30 @@ export default async function ProjectDetailPage({
       <div className="mx-auto max-w-4xl">
         <Link
           href={routes.projects}
-          className="inline-flex min-h-11 items-center rounded px-1 text-sm text-muted hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+          className="inline-flex min-h-11 items-center rounded-[4px] px-1 text-sm text-muted transition-colors hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
         >
           ← Back to The Casefile
         </Link>
 
         <div className={`mt-6 ${usesPortraitMedia ? "grid items-start gap-7 md:grid-cols-[1.2fr_0.8fr]" : ""}`}>
           <div>
-            <ComicPanel tint={tint} className="border-[4px] p-5 sm:p-7">
+            <ComicPanel tint={tint} className="p-6 pt-14 sm:p-8 sm:pt-16">
               <IssueTag number={issueNumber} label={project.year} variant="red" rotate={-2} />
               <div className="relative z-10">
                 <h1
-                  className="mt-6 font-display text-4xl font-black leading-none sm:text-5xl"
+                  className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink sm:text-5xl"
                   style={{ textShadow: "var(--text-shadow-cover-title)" }}
                 >
-                  {accentedTitle(project.title)}
+                  {project.title}
                 </h1>
-                <p className="mt-3 max-w-prose text-base text-ink">{project.summary}</p>
+                <p className="mt-4 max-w-prose text-base leading-relaxed text-ink/90">{project.summary}</p>
                 {project.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-block rounded border border-white/20 bg-black/55 px-2 py-0.5 text-xs text-ink"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-4 text-xs font-medium text-muted">
+                    {project.tags.join(" · ")}
+                  </p>
                 )}
                 {project.stack.length > 0 && (
-                  <p className="mt-3 text-sm text-web-strong">{project.stack.join(" · ")}</p>
+                  <p className="mt-2 text-sm font-medium text-web-strong">{project.stack.join(" · ")}</p>
                 )}
               </div>
             </ComicPanel>
@@ -114,7 +94,7 @@ export default async function ProjectDetailPage({
           </div>
 
           {project.youtubeId && (
-            <div className="mt-8 border-[3px] border-panel-border shadow-panel-lg">
+            <div className="mt-8">
               <YouTubeEmbed youtubeId={project.youtubeId} title={`${project.title} — trailer`} />
             </div>
           )}
@@ -124,7 +104,10 @@ export default async function ProjectDetailPage({
                 usesPortraitMedia ? "mx-auto w-full max-w-sm" : "mt-8"
               }`}
             >
-              <div className="overflow-hidden border-[3px] border-panel-border shadow-panel-lg">
+              <div
+                className="comic-panel overflow-hidden rounded-[4px] border-2 border-panel-border bg-surface ring-1 ring-inset ring-white/10"
+                style={{ boxShadow: "var(--shadow-panel-lg)" }}
+              >
                 <Carousel
                   images={project.images}
                   altPrefix={`${project.title} screenshot`}
@@ -134,7 +117,7 @@ export default async function ProjectDetailPage({
               </div>
               {project.mediaCredit && (
                 <figcaption className="mt-2 text-xs leading-relaxed text-muted">
-                  <a href={project.mediaCredit.href} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-web-strong">
+                  <a href={project.mediaCredit.href} className="inline-flex min-h-11 items-center rounded-[4px] underline underline-offset-4 hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan">
                     {project.mediaCredit.label}
                   </a>
                 </figcaption>
@@ -144,32 +127,33 @@ export default async function ProjectDetailPage({
         </div>
 
         {!project.youtubeId && project.images.length === 0 && project.preview && (
-          <div className="mt-7 h-56 overflow-hidden border border-edge bg-surface/50">
+          <div className="mt-8 h-56 overflow-hidden rounded-[4px] border-2 border-panel-border bg-surface/60">
             <ProjectPreview project={project} />
           </div>
         )}
 
         {project.highlights.length > 0 && (
-          <section className="mt-10" aria-labelledby="project-features">
-            <h2 id="project-features">
-              <span
-                className="inline-block border-2 border-panel-border bg-white px-2.5 py-1 font-display text-sm font-black uppercase tracking-widest text-black"
-                style={{ boxShadow: "var(--shadow-panel-accent)" }}
-              >
-                What it does
-              </span>
+          <section className="mt-12" aria-labelledby="project-features">
+            <div
+              aria-hidden="true"
+              className="mb-3 h-1 w-10 rounded-[2px] bg-gradient-to-r from-spidey to-web-strong"
+            />
+            <h2
+              id="project-features"
+              className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"
+            >
+              What it does
             </h2>
-            <div className="mt-5 flex flex-col gap-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {project.highlights.map((h, i) => (
-                <ComicPanel key={h} tint="blue" className="px-5 py-4 pl-16">
+                <ComicPanel key={h} tint="blue" className="p-5">
                   <span
                     aria-hidden="true"
-                    className="absolute left-3.5 top-3 font-display text-3xl font-black leading-none text-spidey"
-                    style={{ fontFamily: "ui-monospace, SFMono-Regular, monospace" }}
+                    className="tabular-meta relative z-10 block font-display text-sm font-extrabold tracking-wider text-spidey-strong"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="relative z-10 text-base text-ink">{h}</p>
+                  <p className="relative z-10 mt-2 text-sm leading-relaxed text-ink sm:text-base">{h}</p>
                 </ComicPanel>
               ))}
             </div>
@@ -177,11 +161,11 @@ export default async function ProjectDetailPage({
         )}
 
         {project.vision && (
-          <section className="mt-10 border-t border-edge pt-8" aria-labelledby="project-vision">
-            <h2 id="project-vision" className="font-display text-2xl font-black text-ink">
+          <section className="mt-12 border-t border-edge pt-8" aria-labelledby="project-vision">
+            <h2 id="project-vision" className="font-display text-2xl font-extrabold tracking-tight text-ink">
               Vision
             </h2>
-            <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted">{project.vision}</p>
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted sm:text-lg">{project.vision}</p>
           </section>
         )}
         <ProjectWriting projectSlug={slug} />
