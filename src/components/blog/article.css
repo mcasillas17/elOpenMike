@@ -27,13 +27,15 @@
 .article-callout {
   margin-block: 2rem;
   padding: 1.25rem 1.5rem;
-  border: 1px solid #30496d;
-  background: #111b2b;
+  border: 2px solid var(--color-panel-border);
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel-sm);
 }
 
 .article-callout-warning {
-  border-color: #754047;
-  background: #25161c;
+  border-color: var(--color-spidey);
+  background: var(--color-amber-surface);
 }
 
 .article-callout-label {
@@ -127,8 +129,10 @@
 .article-figure {
   position: relative;
   margin-block: 2.5rem;
-  border: 1px solid var(--color-edge);
-  background: #10151e;
+  border: 2px solid var(--color-panel-border);
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel-md);
 }
 
 .article-figure > p:has(img) {

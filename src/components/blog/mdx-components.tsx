@@ -36,20 +36,20 @@ export const mdxComponents = {
     <h4 tabIndex={-1} className="mt-6 mb-2 font-display text-lg font-bold text-ink" {...p} />
   ),
   p: (p: ComponentProps<"p">) => (
-    <p className="mb-4 leading-relaxed text-muted" {...p} />
+    <p className="mb-4 leading-relaxed text-ink" {...p} />
   ),
   a: (p: ComponentProps<"a">) => (
-    <a className="text-web-strong underline underline-offset-2 hover:opacity-80" {...p} />
+    <a className="text-web-strong underline underline-offset-4 transition-colors hover:text-ink" {...p} />
   ),
   ul: ({ className, ...p }: ComponentProps<"ul">) => (
     <ul
-      className={classes("mb-4 list-disc space-y-1.5 pl-5 text-muted", className)}
+      className={classes("mb-4 list-disc space-y-1.5 pl-5 text-ink", className)}
       {...p}
     />
   ),
   ol: ({ className, ...p }: ComponentProps<"ol">) => (
     <ol
-      className={classes("mb-4 list-decimal space-y-1.5 pl-5 text-muted", className)}
+      className={classes("mb-4 list-decimal space-y-1.5 pl-5 text-ink", className)}
       {...p}
     />
   ),

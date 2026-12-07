@@ -4,12 +4,18 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary";
 
 const base =
-  "pressable inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web";
+  "pressable inline-flex min-h-11 items-center justify-center rounded-[4px] border-2 px-5 py-2.5 font-display text-sm font-bold tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-spidey text-white hover:bg-spidey-dark",
+  primary:
+    "border-panel-border bg-spidey text-white hover:bg-spidey-dark",
   secondary:
-    "border border-edge text-ink hover:border-web hover:text-web-strong",
+    "border-panel-border bg-surface text-ink hover:border-web hover:text-web-strong",
+};
+
+const shadowFor: Record<Variant, string> = {
+  primary: "var(--shadow-panel-md)",
+  secondary: "var(--shadow-panel-sm)",
 };
 
 function classesFor(variant: Variant, className: string) {
@@ -45,6 +51,7 @@ export function Button(props: AnchorProps | NativeButtonProps) {
         target={target}
         rel={safeRel}
         className={classesFor(variant, className)}
+        style={{ boxShadow: shadowFor[variant] }}
         {...rest}
       >
         {children}
@@ -54,7 +61,11 @@ export function Button(props: AnchorProps | NativeButtonProps) {
 
   const { variant = "primary", className = "", children, ...rest } = props;
   return (
-    <button className={classesFor(variant, className)} {...rest}>
+    <button
+      className={classesFor(variant, className)}
+      style={{ boxShadow: shadowFor[variant] }}
+      {...rest}
+    >
       {children}
     </button>
   );
@@ -77,6 +88,7 @@ export function LinkButton({
     <Link
       href={href}
       className={classesFor(variant, className)}
+      style={{ boxShadow: shadowFor[variant] }}
       {...rest}
     >
       {children}

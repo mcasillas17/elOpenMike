@@ -2,40 +2,59 @@
 @import "../components/blog/article.css";
 
 @theme {
-  --color-canvas: #0b0e14;
-  --color-surface: #171c28;
-  --color-spidey: #e62429;
-  --color-web: #1b6fe3;
-  --color-ink: #e8eaed;
-  --color-muted: #9aa3b2;
-  --color-edge: #2a3242;
-  --color-spidey-dark: #c81d22;
-  --color-web-strong: #3b82f6;
-  --color-spidey-strong: #ff5a5a;
-  --color-panel-border: #000;
-  --color-panel-shadow: #000;
+  /* WORLD 1 (Default): SPIDER-MAN: BRAND NEW DAY
+     Sunlit Manhattan architectural comic-paper stock, crisp ink black,
+     blazing Spidey crimson, classic royal cobalt, and golden-hour amber. */
+  --color-canvas: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #fef3c7;
+  --color-spidey: #d91e2a;
+  --color-spidey-dark: #b31520;
+  --color-spidey-strong: #c81422;
+  --color-web: #1557c7;
+  --color-web-strong: #124eb5;
+  --color-verse-cyan: #0891b2;
+  --color-verse-magenta: #c026d3;
+  --color-amber-rim: #f59e0b;
+  --color-amber-surface: #fef3c7;
+  --color-ink: #0d111a;
+  --color-muted: #3d4a63;
+  --color-edge: #c7d0e0;
+  --color-panel-border: #0d111a;
+  --color-panel-shadow: #0d111a;
+  --color-code-bg: #0d111b;
 
-  /* Comic-panel drop-shadow scale. Hard, offset shadows that make panels
-     feel like cut-out stickers. Used by ComicPanel, ComicButton, IssueTag,
-     and the bordered media wrappers on the detail page. */
-  --shadow-panel-sm: 2px 2px 0 var(--color-panel-shadow);
-  --shadow-panel-md: 3px 3px 0 var(--color-panel-shadow);
-  --shadow-panel-lg: 4px 4px 0 var(--color-panel-shadow);
-  /* Blue-tinted hard shadow for accent stickers (e.g., the "What it does"
-     badge on the detail page). */
-  --shadow-panel-accent: 2px 2px 0 var(--color-web);
+  /* Brand New Day authentic Marvel comic-book cut-out shadows:
+     razor-sharp pure ink & royal cobalt relief that pops off sunlit paper! */
+  --shadow-panel-sm: 3px 3px 0 #0d111a;
+  --shadow-panel-md: 5px 5px 0 #0d111a;
+  --shadow-panel-lg: 6px 6px 0 #0d111a;
+  --shadow-panel-crimson: 6px 6px 0 #d91e2a;
+  --shadow-panel-cobalt: 6px 6px 0 #1557c7;
+  --shadow-panel-accent: 4px 4px 0 #1557c7;
 
-  /* Text shadows that lift titles off tinted panel backgrounds. */
-  --text-shadow-pow: 1px 1px 0 #000;
-  --text-shadow-card-title: 0 2px 6px rgba(0, 0, 0, 0.7);
-  --text-shadow-cover-title: 0 2px 12px rgba(0, 0, 0, 0.7);
+  /* Panel surface tints (automatically switch in Beyond the Spider-Verse mode) */
+  --panel-tint-cover: linear-gradient(135deg, #fffdf7 0%, #ffffff 55%, #eff6ff 100%);
+  --panel-tint-blue: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  --panel-tint-red: linear-gradient(135deg, #fff4f5 0%, #ffffff 100%);
+  --panel-tint-green: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+  --panel-tint-purple: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+  --halftone-dot: rgba(21, 87, 199, 0.12);
+
+  /* Text shadows — crisp unblurred ink on light paper; lifted on dark Spider-Verse */
+  --text-shadow-pow: none;
+  --text-shadow-card-title: none;
+  --text-shadow-cover-title: none;
 
   --font-display: var(--font-sora), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
+  accent-color: var(--color-web);
+  scrollbar-color: var(--color-muted) var(--color-canvas);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,16 +66,196 @@ html {
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+::selection {
+  background-color: rgba(217, 30, 42, 0.22);
+  color: var(--color-ink);
+}
+
+/* Toggle visibility of the two movie SVG backdrops */
+.backdrop-bnd {
+  display: block;
+}
+.backdrop-verse {
+  display: none;
+}
+
+/* Scroll-driven comic hairline progress bar inside the sticky Atmospheric Glass header. */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      transform: scaleX(0);
+      animation: page-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes page-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Brand New Day sunlit golden-hour atmospheric field */
 .comic-field {
-  background-image: radial-gradient(var(--color-edge) 0.7px, transparent 1px);
-  background-size: 11px 11px;
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(120deg, rgba(245, 158, 11, 0.16) 0%, transparent 45%, rgba(21, 87, 199, 0.1) 100%);
+}
+
+/* Brand New Day 3D Cobalt-Extruded Crimson theatrical title lettering (Poster 3) */
+.spidey-extrude {
+  color: #e11d2e;
+  -webkit-text-stroke: 1.5px #0d111a;
+  paint-order: stroke fill;
+  text-shadow:
+    1px 1px 0 #1557c7,
+    2px 2px 0 #1557c7,
+    3px 3px 0 #0d3b8e,
+    4px 4px 0 #0d3b8e,
+    5px 5px 0 #0d111a,
+    6px 6px 0 #0d111a;
+}
+
+/* Subtle chromatic print-registration accent */
+.verse-chroma {
+  text-shadow:
+    -1.5px 0 rgba(21, 87, 199, 0.35),
+    1.5px 0 rgba(217, 30, 42, 0.35);
+}
+
+/* WORLD 2: SPIDER-MAN: BEYOND THE SPIDER-VERSE
+   Pitch-black Earth-42 ink void, electric cyan portals, Prowler neon magenta,
+   and 3D anaglyph red/cyan print-registration split! */
+html[data-spidey="on"] {
+  color-scheme: dark;
+  --color-canvas: #05060d;
+  --color-surface: #0b0e1a;
+  --color-surface-raised: #1a1130;
+  --color-spidey: #e62429;
+  --color-spidey-dark: #c4191e;
+  --color-spidey-strong: #ff4d6d;
+  --color-web: #1b6fe3;
+  --color-web-strong: #38bdf8;
+  --color-verse-cyan: #00f5d4;
+  --color-verse-magenta: #ff2aef;
+  --color-amber-surface: #1b1130;
+  --color-ink: #f8fafc;
+  --color-muted: #a5b4ce;
+  --color-edge: #2d2654;
+  --color-panel-border: #22d3ee;
+  --color-panel-shadow: #020308;
+
+  /* Dual-channel Cyan-left / Neon-Magenta-right Spider-Verse chromatic split shadows */
+  --shadow-panel-sm: -2px -1px 0 #00f5d4, 3px 3px 0 #ff2aef;
+  --shadow-panel-md: -2px -2px 0 #00f5d4, 5px 5px 0 #ff2aef;
+  --shadow-panel-lg: -3px -2px 0 #00f5d4, 6px 6px 0 #ff2aef;
+  --shadow-panel-crimson: -3px -2px 0 #00f5d4, 6px 6px 0 #e62429;
+  --shadow-panel-cobalt: -3px -2px 0 #ff2aef, 6px 6px 0 #00f5d4;
+  --shadow-panel-accent: -2px 0 0 #00f5d4, 4px 4px 0 #ff2aef;
+
+  --panel-tint-cover: linear-gradient(135deg, #0b1024 0%, #090b16 55%, #1d0c24 100%);
+  --panel-tint-blue: linear-gradient(135deg, #091326 0%, #0b0e1a 100%);
+  --panel-tint-red: linear-gradient(135deg, #210b16 0%, #0b0e1a 100%);
+  --panel-tint-green: linear-gradient(135deg, #071e22 0%, #0b0e1a 100%);
+  --panel-tint-purple: linear-gradient(135deg, #1b0d2c 0%, #0b0e1a 100%);
+  --halftone-dot: rgba(0, 245, 212, 0.14);
+
+  --text-shadow-pow: 1px 1px 0 #020308;
+  --text-shadow-card-title: 0 2px 8px rgba(0, 0, 0, 0.8);
+  --text-shadow-cover-title: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+html[data-spidey="on"] ::selection {
+  background-color: rgba(255, 42, 239, 0.35);
+  color: #ffffff;
+}
+
+html[data-spidey="on"] .backdrop-bnd,
+html[data-spidey="on"] .web-corner {
+  display: none;
+}
+
+html[data-spidey="on"] .backdrop-verse {
+  display: block;
+}
+
+html[data-spidey="on"] .comic-field {
+  background-color: #05060d;
+  background-image:
+    linear-gradient(125deg, rgba(0, 245, 212, 0.14) 0%, transparent 45%, rgba(255, 42, 239, 0.16) 100%);
+}
+
+/* Beyond the Spider-Verse 3D Anaglyph Cyan / Neon-Magenta print-split lettering */
+html[data-spidey="on"] .spidey-extrude {
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #05060d;
+  paint-order: stroke fill;
+  text-shadow:
+    -4px 0 0 #00f5d4,
+    4px 0 0 #ff2aef,
+    0 5px 0 #e62429;
+}
+
+html[data-spidey="on"] .verse-chroma {
+  text-shadow:
+    -2px 0 #00f5d4,
+    2px 0 #ff2aef;
+}
+
+/* Comic-panel glass sheen highlight sweep on hover. */
+.comic-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(21, 87, 199, 0.08) 52%,
+    transparent 65%
+  );
+  transform: translateX(-115%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .comic-panel::after {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  }
+  .project-card.comic-panel:hover::after {
+    transform: translateX(115%);
+    opacity: 1;
+  }
 }
 
 h1,
-h2 {
+h2,
+h3 {
   text-wrap: balance;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
+.tabular-meta {
+  font-variant-numeric: tabular-nums;
 }
 
 .text-link {
@@ -68,15 +267,17 @@ h2 {
   text-decoration: underline;
   text-decoration-color: var(--color-edge);
   text-underline-offset: 5px;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .text-link:hover {
   color: var(--color-ink);
-  text-decoration-color: var(--color-web-strong);
+  text-decoration-color: var(--color-spidey-strong);
 }
 
 .text-link:focus-visible {
-  outline: 2px solid var(--color-web-strong);
+  outline: 2px solid var(--color-web);
   outline-offset: 4px;
 }
 
@@ -86,16 +287,19 @@ h2 {
   flex-direction: column;
   justify-content: center;
   padding: 1.25rem;
-  border: 1px solid var(--color-edge);
+  border-radius: 0.25rem;
+  border: 2px solid var(--color-panel-border);
   background: var(--color-surface);
+  box-shadow: var(--shadow-panel-sm);
 }
 
 .project-navigation-link:hover {
-  border-color: var(--color-web-strong);
+  border-color: var(--color-spidey);
+  box-shadow: var(--shadow-panel-crimson);
 }
 
 .project-navigation-link:focus-visible {
-  outline: 2px solid var(--color-web-strong);
+  outline: 2px solid var(--color-web);
   outline-offset: 4px;
 }
 
@@ -107,12 +311,16 @@ html:not(.js) .js-only {
   .pressable,
   .project-card,
   .project-navigation-link {
-    transition: transform 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .pressable:active:not(:disabled),
   .project-card:active,
   .project-navigation-link:active {
-    transform: translateY(1px);
+    transform: translate(2px, 2px);
   }
 }
 
@@ -120,12 +328,15 @@ html:not(.js) .js-only {
   .pressable:hover:not(:disabled),
   .project-card:hover,
   .project-navigation-link:hover {
-    transform: translateY(-2px);
+    transform: translate(-2px, -3px);
+  }
+  .project-card:hover {
+    box-shadow: var(--shadow-panel-crimson);
   }
   .pressable:active:not(:disabled),
   .project-card:active,
   .project-navigation-link:active {
-    transform: translateY(1px);
+    transform: translate(2px, 2px);
   }
 }
 
@@ -138,12 +349,31 @@ html:not(.js) .js-only {
 }
 
 .career-details[open] .career-toggle {
-  transform: rotate(45deg);
+  transform: rotate(180deg);
+}
+
+.career-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.career-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .career-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
 }
 
 /* Offset for the sticky header when anchor-scrolling to a section. */
 .scroll-anchor {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* Skip-to-content: off-screen until focused. */
@@ -157,33 +387,25 @@ html:not(.js) .js-only {
   left: 1rem;
   top: 1rem;
   padding: 0.5rem 0.875rem;
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-edge);
+  border: 2px solid var(--color-panel-border);
   color: var(--color-ink);
   outline: 2px solid var(--color-web);
   outline-offset: 2px;
 }
 
-/* Reveal-on-scroll. Visible by default so no-JS users see content;
-   only the `js`-flagged document hides-then-reveals. */
+/* Content stays immediately visible at rest so deep links, fast scrolls, and
+   full-page readers never hit blank opacity-0 voids. */
 .reveal {
   opacity: 1;
 }
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-html.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html.js .reveal {
-    opacity: 1;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.js .reveal.is-visible {
     transform: none;
-    transition: none;
   }
 }
 
@@ -191,7 +413,7 @@ html.js .reveal.is-visible {
    larger screens without squeezing article headers and footers. */
 .blog-prose {
   max-width: 68ch;
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .blog-prose p,
@@ -223,7 +445,7 @@ html.js .reveal.is-visible {
   opacity: 0;
   text-decoration: none;
   color: var(--color-muted);
-  transition: opacity 150ms ease;
+  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heading-group:hover > .heading-anchor,
@@ -237,21 +459,15 @@ html.js .reveal.is-visible {
   }
 }
 
-/* A fixed fade communicates horizontal overflow without obscuring code. */
-.code-block-shell::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1.5rem;
-  height: calc(100% - 2.75rem);
-  pointer-events: none;
-  background: linear-gradient(to right, transparent, #0d1117);
+/* Keep fenced code blocks crisp in both light Brand New Day & dark Spider-Verse modes. */
+.code-block-shell {
+  color-scheme: dark;
+  color: #eef2f8;
 }
 
 /* Keep a linked heading clear of the sticky header when jumped to. */
 h2[id],
 h3[id],
 h4[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }

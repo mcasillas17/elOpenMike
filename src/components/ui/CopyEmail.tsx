@@ -1,15 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function CopyEmail({ email }: { email: string }) {
   const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   async function copy() {
+    if (timerRef.current) clearTimeout(timerRef.current);
     setState("copying");
     try {
       await navigator.clipboard.writeText(email);
       setState("copied");
+      timerRef.current = setTimeout(() => setState("idle"), 2500);
     } catch {
       setState("error");
     }
@@ -22,7 +31,12 @@ export function CopyEmail({ email }: { email: string }) {
         disabled={state === "copying"}
         aria-busy={state === "copying"}
         onClick={copy}
-        className="pressable inline-flex min-h-11 items-center rounded border border-edge px-4 text-sm font-semibold text-ink hover:border-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web disabled:cursor-wait disabled:opacity-60"
+        className={`pressable inline-flex min-h-11 items-center rounded-[4px] border-2 px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan disabled:cursor-wait disabled:opacity-60 ${
+          state === "copied"
+            ? "border-web-strong bg-web/15 text-web-strong"
+            : "border-panel-border bg-surface text-ink hover:border-web-strong"
+        }`}
+        style={{ boxShadow: "var(--shadow-panel-sm)" }}
       >
         {state === "copied" ? "Copied" : state === "error" ? "Try copy again" : state === "copying" ? "Copying…" : "Copy email"}
       </button>

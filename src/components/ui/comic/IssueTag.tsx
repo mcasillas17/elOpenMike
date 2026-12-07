@@ -8,21 +8,22 @@ type Props = {
 };
 
 const VARIANT_BG: Record<Variant, string> = {
-  red: "bg-spidey",
-  blue: "bg-web",
-  dark: "bg-[#111]",
+  red: "bg-spidey text-white",
+  blue: "bg-web text-white",
+  dark: "bg-[#0d111a] text-white",
 };
 
-// Rotated "№XX" sticker pinned to the top-left of a ComicPanel.
+// Rotated "№XX" comic issue stamp inset safely inside the panel top-left so
+// corners are never clipped by overflow bounds.
 export function IssueTag({
   number,
   label,
   variant = "red",
-  rotate = -3,
+  rotate = -2,
 }: Props) {
   return (
     <span
-      className={`absolute -top-2 left-3 z-20 inline-block border-2 border-panel-border px-2.5 py-1 font-display text-[11px] font-black tracking-widest text-white ${VARIANT_BG[variant]}`}
+      className={`tabular-meta absolute left-3 top-3 z-20 inline-block rounded-[3px] border-2 border-panel-border px-2.5 py-0.5 font-display text-xs font-extrabold tracking-wider ${VARIANT_BG[variant]}`}
       style={{
         transform: `rotate(${rotate}deg)`,
         boxShadow: "var(--shadow-panel-sm)",

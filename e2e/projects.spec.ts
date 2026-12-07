@@ -36,11 +36,12 @@ test("projects index opens a project detail", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("the archive presents thirteen projects and preserves the original issue numbers", async ({ page, request }) => {
+test("the archive presents fourteen projects and preserves the original issue numbers", async ({ page, request }) => {
   await page.goto("/projects");
   const cards = page.getByRole("article");
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(14);
   for (const [title, number] of [
+    ["ClaseNova", "14"],
     ["ScoreArc", "08"], ["WallCrawl", "07"], ["WebSnag", "06"],
     ["Mexican Mom", "05"], ["Thwiply", "04"], ["TuringAgent", "03"],
     ["TuringCare", "02"], ["Light Master", "01"],
@@ -52,6 +53,7 @@ test("the archive presents thirteen projects and preserves the original issue nu
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
+  expect(xml).toContain("/projects/clasenova</loc>");
   expect(xml).toContain("/projects/scorearc</loc>");
   expect(xml).toContain("/projects/wallcrawl</loc>");
   for (const slug of ["watchslinger", "webslinger-cli", "coding-skills", "panda-path", "prehispanicapp"]) {
@@ -67,7 +69,7 @@ for (const width of [390, 1440]) {
     await page.goto("/projects");
     const products = page.getByRole("region", { name: "Products", exact: true });
     const developerTools = page.getByRole("region", { name: "Developer tools", exact: true });
-    await expect(products.getByRole("article")).toHaveCount(7);
+    await expect(products.getByRole("article")).toHaveCount(8);
     await expect(developerTools.getByRole("article")).toHaveCount(3);
     await expect(page.getByRole("region", { name: "Games", exact: true }).getByRole("article")).toHaveCount(3);
     await expect(developerTools.getByRole("link", { name: "TuringAgent", exact: true })).toHaveCount(0);
@@ -85,7 +87,7 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("link", { name: "View Source" })).toHaveAttribute(
       "href", "https://github.com/mcasillas17/TuringAgent",
     );
-    await expect(page.getByRole("img", { name: "TuringAgent architecture", exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: /TuringAgent screenshot/i })).toBeVisible();
     await expect(page.getByRole("heading", { name: "What it does", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Vision", exact: true })).toBeVisible();
     await expect(page.locator("main")).not.toContainText(/orchestration platform|assistant stack|developer toolkit/i);
@@ -132,9 +134,10 @@ for (const width of [390, 1440]) {
   }
 
   for (const project of [
-    { slug: "scorearc", title: "ScoreArc", repo: "ScoreArc", count: 1, liveUrl: "https://www.scorearc.futbol/en/c/world-cup/2026" },
-    { slug: "wallcrawl", title: "WallCrawl", repo: "WallCrawl", count: 3, liveUrl: null },
-    { slug: "turingcare", title: "TuringCare", repo: "TuringCare", count: 2, liveUrl: "https://turingcare.dog/" },
+    { slug: "clasenova", title: "ClaseNova", repo: null, count: 2, liveUrl: "https://clasenova.mx/", fit: "cover" as const },
+    { slug: "scorearc", title: "ScoreArc", repo: "ScoreArc", count: 2, liveUrl: "https://www.scorearc.futbol/en/c/world-cup/2026", fit: "contain" as const },
+    { slug: "wallcrawl", title: "WallCrawl", repo: "WallCrawl", count: 4, liveUrl: null, fit: "contain" as const },
+    { slug: "turingcare", title: "TuringCare", repo: "TuringCare", count: 2, liveUrl: "https://turingcare.dog/", fit: "contain" as const },
   ]) {
     test(`${project.title} at ${width}px shows real media, features, and vision`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -150,16 +153,20 @@ for (const width of [390, 1440]) {
         await expect.poll(() => image.evaluate((element: HTMLImageElement) =>
           element.complete && element.naturalWidth > 0,
         )).toBe(true);
-        await expect(image).toHaveCSS("object-fit", "contain");
+        await expect(image).toHaveCSS("object-fit", project.fit);
         await expect(carousel.getByRole("status")).toHaveText(
           `${project.title} screenshot photo ${index + 1} of ${project.count}`,
         );
         if (project.count > 1) await carousel.getByRole("button", { name: "Next photo" }).click();
       }
       await expect(carousel.getByRole("status")).toHaveText(`${project.title} screenshot photo 1 of ${project.count}`);
-      const source = page.getByRole("link", { name: "View Source" });
-      await expect(source).toHaveAttribute("href", `https://github.com/mcasillas17/${project.repo}`);
-      await expect(source).toHaveAttribute("rel", /noopener/);
+      if (project.repo) {
+        const source = page.getByRole("link", { name: "View Source" });
+        await expect(source).toHaveAttribute("href", `https://github.com/mcasillas17/${project.repo}`);
+        await expect(source).toHaveAttribute("rel", /noopener/);
+      } else {
+        await expect(page.getByRole("link", { name: "View Source" })).toHaveCount(0);
+      }
       if (project.liveUrl) {
         await expect(page.getByRole("link", { name: "Live demo" })).toHaveAttribute(
           "href", project.liveUrl,

@@ -19,14 +19,15 @@ export function PostCard({
     timeZone: "UTC", // dates are date-only; render in UTC so they don't shift a day
   });
   return (
-    <article className="relative grid gap-x-7 border-t border-edge py-6 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr]">
-      <p className="text-sm leading-relaxed text-muted sm:row-span-3 sm:pt-1">
-        {dateLabel} · {post.readingMinutes} min read
-      </p>
-      <Heading className="mt-2 font-display text-xl font-bold leading-tight text-ink sm:mt-0">
+    <article className="relative grid gap-x-7 border-t border-edge py-6 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr]">
+      <div className="tabular-meta text-sm leading-relaxed text-muted sm:row-span-3 sm:pt-1">
+        <p>{dateLabel}</p>
+        <p className="mt-0.5 text-xs text-muted/90">{post.readingMinutes} min read</p>
+      </div>
+      <Heading className="mt-2 font-display text-xl font-bold leading-snug text-ink sm:mt-0">
         <Link
           href={routes.blogPost(post.slug)}
-          className="after:absolute after:inset-0 after:content-[''] hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+          className="rounded-[4px] after:absolute after:inset-0 after:content-[''] hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
         >
           {post.title}
         </Link>
@@ -38,7 +39,7 @@ export function PostCard({
             <Link
               key={t}
               href={routes.blogTag(tagSlug(t))}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
             >
               <Tag>{t}</Tag>
             </Link>

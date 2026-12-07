@@ -46,18 +46,6 @@ export async function generateMetadata({
   };
 }
 
-function accentedTitle(title: string) {
-  const parts = title.split(" ");
-  if (parts.length < 2) return title;
-  const last = parts[parts.length - 1];
-  const rest = parts.slice(0, -1).join(" ");
-  return (
-    <>
-      {rest} <span className="text-spidey">{last}</span>
-    </>
-  );
-}
-
 function dateLabel(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
@@ -97,21 +85,25 @@ export default async function PostPage({
         />
         <Link
           href={routes.blog}
-          className="inline-flex min-h-11 items-center rounded text-sm text-muted hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+          className="inline-flex min-h-11 items-center rounded-[4px] px-1 text-sm text-muted transition-colors hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
         >
           ← Back to blog
         </Link>
         <article>
           <header className="mb-12 max-w-3xl">
-            <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-web-strong">
+            <div
+              aria-hidden="true"
+              className="mb-4 mt-6 h-1 w-10 rounded-[2px] bg-gradient-to-r from-spidey to-web-strong"
+            />
+            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
+              {post.meta.title}
+            </h1>
+            <p className="tabular-meta mt-4 text-sm font-medium text-web-strong">
               Published {publishedLabel}
               {updatedLabel && <> · Updated {updatedLabel}</>}
               <> · {post.meta.readingMinutes} min read</>
             </p>
-            <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">
-              {accentedTitle(post.meta.title)}
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
               {post.meta.excerpt}
             </p>
             {post.meta.tags.length > 0 && (
@@ -120,7 +112,7 @@ export default async function PostPage({
                   <Link
                     key={t}
                     href={routes.blogTag(tagSlug(t))}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
                   >
                     <Tag>{t}</Tag>
                   </Link>
