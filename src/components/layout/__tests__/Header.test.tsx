@@ -84,4 +84,26 @@ describe("Header", () => {
       expect(link).toHaveClass("text-web-strong");
     }
   });
+
+  it("marks Projects current on /projects routes and Comedy current on /comedy", () => {
+    pathname = "/projects/scorearc";
+    const { rerender } = render(<Header />);
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveClass(
+      "text-web-strong",
+    );
+
+    pathname = "/comedy";
+    rerender(<Header />);
+    expect(screen.getByRole("link", { name: "Comedy" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Comedy" })).toHaveClass(
+      "text-web-strong",
+    );
+  });
 });

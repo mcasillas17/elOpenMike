@@ -25,15 +25,16 @@ describe("projects data", () => {
 
   it("curates six featured projects in the approved order", () => {
     expect(featuredProjects.map((project) => project.slug)).toEqual([
-      "scorearc", "wallcrawl", "turingcare", "websnag", "turingagent", "watchslinger",
+      "clasenova", "scorearc", "wallcrawl", "turingcare", "websnag", "turingagent",
     ]);
   });
 
-  it("adds five curated entries without changing existing archive issue numbers", () => {
-    expect(projects).toHaveLength(13);
+  it("prepends ClaseNova without changing existing archive issue numbers", () => {
+    expect(projects).toHaveLength(14);
     expect(Object.fromEntries(projects.map((project, index) => [
       project.slug, String(projects.length - index).padStart(2, "0"),
     ]))).toEqual({
+      clasenova: "14",
       watchslinger: "13",
       "webslinger-cli": "12",
       "coding-skills": "11",
@@ -62,7 +63,7 @@ describe("projects data", () => {
     expect(Object.fromEntries(projectCategories.map(({ id }) => [
       id, projects.filter((project) => project.category === id).map((project) => project.slug),
     ]))).toEqual({
-      products: ["watchslinger", "scorearc", "wallcrawl", "websnag", "thwiply", "turingagent", "turingcare"],
+      products: ["clasenova", "watchslinger", "scorearc", "wallcrawl", "websnag", "thwiply", "turingagent", "turingcare"],
       "developer-tools": ["webslinger-cli", "coding-skills", "mexican-mom"],
       games: ["panda-path", "prehispanicapp", "light-master"],
     });
@@ -70,6 +71,7 @@ describe("projects data", () => {
 
   it("preserves every project's source and live URLs", () => {
     expect(projects.map(({ slug, repoUrl, liveUrl }) => [slug, repoUrl, liveUrl])).toEqual([
+      ["clasenova", undefined, "https://clasenova.mx/"],
       ["watchslinger", "https://github.com/mcasillas17/Watchslinger", undefined],
       ["webslinger-cli", "https://github.com/mcasillas17/WebSlinger-CLI", undefined],
       ["coding-skills", "https://github.com/mcasillas17/coding-skills", undefined],
@@ -137,7 +139,10 @@ describe("projects data", () => {
       title: "ScoreArc",
       liveUrl: "https://www.scorearc.futbol/en/c/world-cup/2026",
       repoUrl: "https://github.com/mcasillas17/ScoreArc",
-      images: ["/images/projects/scorearc-world-cup.webp"],
+      images: [
+        "/images/projects/scorearc-world-cup.webp",
+        "/images/projects/scorearc-home.webp",
+      ],
       imageFit: "contain",
     });
     expect(project?.vision).toMatch(/football/i);
@@ -154,6 +159,7 @@ describe("projects data", () => {
         "/images/projects/wallcrawl-today.webp",
         "/images/projects/wallcrawl-active-workout.webp",
         "/images/projects/wallcrawl-progress.webp",
+        "/images/projects/wallcrawl-exercises.webp",
       ],
     });
     expect(project?.liveUrl).toBeUndefined();
@@ -213,7 +219,7 @@ describe("projects data", () => {
     );
   });
 
-  it.each(["scorearc", "wallcrawl", "turingcare"])("ships optimized local screenshot media for %s", (slug) => {
+  it.each(["clasenova", "scorearc", "wallcrawl", "turingcare", "turingagent"])("ships optimized local screenshot media for %s", (slug) => {
     const project = getProject(slug);
     expect(project?.images.length).toBeGreaterThan(0);
     for (const image of project!.images) {

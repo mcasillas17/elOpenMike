@@ -4,16 +4,19 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "ghost";
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-spidey text-white",
-  ghost: "bg-surface text-ink",
+  primary:
+    "bg-spidey text-white border-panel-border hover:bg-spidey-dark",
+  ghost:
+    "bg-surface text-ink border-panel-border hover:border-web hover:text-web-strong",
+};
+
+const SHADOW: Record<Variant, string> = {
+  primary: "var(--shadow-panel-md)",
+  ghost: "var(--shadow-panel-sm)",
 };
 
 const base =
-  "pressable inline-flex min-h-11 items-center justify-center border-2 border-panel-border px-4 py-3 font-display text-xs font-black uppercase tracking-widest transition-colors hover:border-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web";
-
-const shadowStyle = {
-  boxShadow: "var(--shadow-panel-md)",
-} as const;
+  "pressable inline-flex min-h-11 items-center justify-center rounded-[4px] border-2 px-5 py-2.5 font-display text-sm font-bold tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan";
 
 // External-URL flavor: renders <a>. Mirrors Button.tsx's target/rel safety.
 export function ComicButton(
@@ -38,7 +41,7 @@ export function ComicButton(
       target={target}
       rel={safeRel}
       className={`${base} ${VARIANT[variant]} ${className}`.trim()}
-      style={shadowStyle}
+      style={{ boxShadow: SHADOW[variant] }}
       {...rest}
     >
       {children}
@@ -63,7 +66,7 @@ export function ComicLinkButton({
     <Link
       href={href}
       className={`${base} ${VARIANT[variant]} ${className}`.trim()}
-      style={shadowStyle}
+      style={{ boxShadow: SHADOW[variant] }}
       {...rest}
     >
       {children}
