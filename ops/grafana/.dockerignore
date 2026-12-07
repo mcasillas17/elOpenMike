@@ -1,0 +1,6 @@
+cloudflare/
+README.md
+.env
+*.tfstate*
+*.tfvars
+*.tfplan

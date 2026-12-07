@@ -1,0 +1,23 @@
+# elOpenMike observability stack (Grafana + Loki + Vector + Cloudflare Tunnel).
+# Deploy from ops/grafana: see ops/grafana/README.md.
+app = "elopenmike-observability"
+primary_region = "iad"
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# No [http_service] or [[services]]: Cloudflare Tunnel connects outbound and is
+# the only remote ingress, so Fly's proxy never routes to or auto-stops this Machine.
+[[mounts]]
+  source = "grafana_data"
+  destination = "/data"
+  initial_size = "3gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+
+[[restart]]
+  policy = "always"

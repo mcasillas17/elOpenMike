@@ -1,0 +1,66 @@
+data_dir: /data/vector
+
+secret:
+  fly_nats:
+    type: file
+    path: /run/secrets/fly-nats.json
+
+sources:
+  fly_elopenmike:
+    type: nats
+    url: "nats://[fdaa::3]:4223"
+    subject: "logs.elopenmike.>"
+    connection_name: elopenmike-grafana
+    queue: elopenmike-grafana
+    auth:
+      strategy: user_password
+      user_password:
+        user: "SECRET[fly_nats.org]"
+        password: "SECRET[fly_nats.token]"
+
+transforms:
+  usage_events:
+    type: remap
+    inputs: [fly_elopenmike]
+    drop_on_abort: true
+    drop_on_error: true
+    source: |
+      envelope = object!(parse_json!(string!(.message)))
+      app = string!(envelope.fly.app.name)
+      if app != "elopenmike" { abort }
+      row = object!(parse_json!(string!(envelope.message)))
+      if row.event != "elopenmike_usage" || row.service != "web" { abort }
+      stamp = parse_timestamp!(string!(row.time), format: "%+")
+      fields = {}
+      for_each([
+        "event", "service", "action", "route", "placement", "slug", "surface",
+        "category", "theme", "trigger", "target", "role", "outcome", "language",
+        "clip", "gallery", "direction", "channel", "kind"
+      ]) -> |_i, key| {
+        v = get!(row, [key])
+        if is_string(v) && match(string!(v), r'^[A-Za-z0-9_./\[\]-]{1,120}$') {
+          fields = set!(fields, [key], v)
+        }
+      }
+      if !exists(fields.action) || !exists(fields.route) { abort }
+      . = fields
+      .timestamp = stamp
+
+sinks:
+  loki:
+    type: loki
+    inputs: [usage_events]
+    endpoint: http://127.0.0.1:3100
+    labels:
+      job: elopenmike
+      event: "{{ event }}"
+      service: "{{ service }}"
+    encoding:
+      codec: json
+    acknowledgements:
+      enabled: true
+    out_of_order_action: accept
+    buffer:
+      type: disk
+      max_size: 268435488
+      when_full: block
