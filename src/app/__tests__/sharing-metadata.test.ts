@@ -14,7 +14,7 @@ import { absoluteUrl, routes, site } from "@/lib/site";
 
 vi.mock("@/lib/fonts", () => ({
   sora: { variable: "sora" },
-  inter: { variable: "inter" },
+  figtree: { variable: "figtree" },
 }));
 vi.mock("next-mdx-remote/rsc", () => ({
   compileMDX: vi.fn(async () => ({ content: null })),

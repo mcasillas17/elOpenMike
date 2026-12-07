@@ -119,13 +119,22 @@ describe("ProjectCard", () => {
     expect(image.parentElement).toHaveClass("w-44", "rounded-t-2xl");
   });
 
-  it("gives an architecture project a labelled flow preview", () => {
+  it("shows real desktop imagery for TuringAgent", () => {
     const project = projects.find((p) => p.slug === "turingagent")!;
-    render(<ProjectCard project={project} index={3} variant="feature" issueNumber="03" headingLevel={3} />);
-    const preview = screen.getByRole("img", { name: /TuringAgent.*architecture/i });
-    expect(preview).toHaveTextContent("Flutter");
-    expect(preview).toHaveTextContent("Go");
-    expect(preview).toHaveTextContent("MCP");
+    render(<ProjectCard project={project} index={3} variant="wide" issueNumber="03" headingLevel={3} />);
+    expect(screen.getByRole("img", { name: /TuringAgent/ })).toHaveAttribute(
+      "src",
+      expect.stringContaining("turingagent-desktop.webp"),
+    );
+  });
+
+  it("gives a concept-only project a labelled flow preview", () => {
+    const project = projects.find((p) => p.slug === "watchslinger")!;
+    render(<ProjectCard project={project} index={1} variant="uniform" issueNumber="13" headingLevel={3} />);
+    const preview = screen.getByRole("img", { name: /Wearable firmware concept/i });
+    expect(preview).toHaveTextContent("Your watchface");
+    expect(preview).toHaveTextContent("Your menus");
+    expect(preview).toHaveTextContent("Your weather");
   });
 
   it("offers an independent live destination without exposing the source action on cards", () => {

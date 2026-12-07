@@ -40,20 +40,21 @@ export default async function TagPage({
   const posts = getPostsByTag(slug);
 
   return (
-    <Container className="py-20">
+    <Container className="py-16 sm:py-20">
       <Link
         href={routes.blog}
-        className="rounded text-sm text-muted hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
+        className="inline-flex min-h-11 items-center rounded-[4px] px-1 text-sm text-muted transition-colors hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
       >
         ← All posts
       </Link>
-      <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-web-strong">
-        Tagged
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+      <div
+        aria-hidden="true"
+        className="mb-3 mt-5 h-1 w-10 rounded-[2px] bg-gradient-to-r from-spidey to-web-strong"
+      />
+      <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
         {name}
       </h1>
-      <p className="mt-3 text-muted">
+      <p className="tabular-meta mt-3 text-muted">
         {posts.length} {posts.length === 1 ? "post" : "posts"}
       </p>
       <BlogTopicNav currentSlug={slug} totalPosts={getAllPosts().length} />

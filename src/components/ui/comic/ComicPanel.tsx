@@ -9,22 +9,18 @@ type Props = {
 };
 
 const TINT_STYLE: Record<Tint, CSSProperties> = {
-  cover: {
-    backgroundImage:
-      "radial-gradient(circle at 25% 30%, rgba(27,111,227,0.5), transparent 55%), radial-gradient(circle at 75% 75%, rgba(230,36,41,0.45), transparent 55%)",
-    backgroundColor: "#0e1320",
-  },
-  blue: { backgroundImage: "linear-gradient(135deg, #0e1320, #14274a)" },
-  red: { backgroundImage: "linear-gradient(120deg, #1a0e14, #2a1418)" },
-  green: { backgroundImage: "linear-gradient(120deg, #0e1a14, #163a26)" },
-  purple: { backgroundImage: "linear-gradient(120deg, #1a1024, #2a1a3a)" },
+  cover: { backgroundImage: "var(--panel-tint-cover)", backgroundColor: "var(--color-surface)" },
+  blue: { backgroundImage: "var(--panel-tint-blue)", backgroundColor: "var(--color-surface)" },
+  red: { backgroundImage: "var(--panel-tint-red)", backgroundColor: "var(--color-surface)" },
+  green: { backgroundImage: "var(--panel-tint-green)", backgroundColor: "var(--color-surface)" },
+  purple: { backgroundImage: "var(--panel-tint-purple)", backgroundColor: "var(--color-surface)" },
 };
 
 const base =
-  "relative overflow-hidden border-[3px] border-panel-border bg-surface focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-web";
+  "comic-panel relative overflow-hidden rounded-[4px] border-[2.5px] border-panel-border bg-surface focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-web";
 
-// Comic-issue panel: thick black border, hard drop-shadow, halftone overlay,
-// colored tint. Consumers put IssueTag / PowMark / content inside.
+// Comic-issue panel: illuminated ink-steel frame, visible Brand New Day relief
+// shadow, halftone overlay, and high-contrast nocturnal gradient tints.
 export function ComicPanel({ tint = "blue", className = "", children }: Props) {
   return (
     <article
