@@ -179,7 +179,7 @@ to satisfy YouTube's player-identification requirement.
 ## Blog content sync
 
 Posts are written in Notion and synced into `content/blog/` by
-`.github/workflows/sync-content.yml` (every 10 minutes, plus a manual
+`.github/workflows/sync-content.yml` (twice daily, plus a manual
 "Run workflow" button). See [`docs/authoring.md`](docs/authoring.md) for the
 authoring workflow.
 
@@ -590,8 +590,8 @@ resumes, appends to, repairs, promotes, demotes or counts one as claiming a
 slug. So trashing *or* archiving a page and re-running is how a single post is
 redone from scratch.
 
-**Pause the sync workflow first.** `sync-content.yml` runs every ten minutes and
-removes the `content/blog/*.mdx` of any post Notion has not published — which is
+**Pause the sync workflow first.** `sync-content.yml` runs on a schedule (twice
+daily) and removes the `content/blog/*.mdx` of any post Notion has not published — which is
 the correct behaviour for unpublishing a post, and exactly the wrong one
 mid-migration: it deletes the very file a killed run needs in order to finish
 its draft. Disable the workflow (or run the migration and let it finish) before

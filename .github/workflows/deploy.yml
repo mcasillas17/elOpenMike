@@ -42,7 +42,26 @@ jobs:
       - run: pnpm test
       - run: pnpm resume:verify
       - run: pnpm run build
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Read Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}
+      - name: Ensure Playwright Chromium
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+        run: |
+          if [[ "$PLAYWRIGHT_CACHE_HIT" != "true" ]] || ! compgen -G "$HOME/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell" > /dev/null; then
+            pnpm exec playwright install --only-shell chromium
+          fi
+          CHROME_BIN="$(compgen -G "$HOME/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell" | head -n 1 || true)"
+          if [[ -z "$CHROME_BIN" ]] || ! ldd_out="$(ldd "$CHROME_BIN")" || grep -q 'not found' <<< "$ldd_out"; then
+            pnpm exec playwright install-deps chromium
+          fi
       # pnpm start stages and serves the build above, without building again.
       - run: pnpm e2e
       - name: Upload production browser failures
@@ -75,7 +94,26 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Read Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}
+      - name: Ensure Playwright Chromium
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+        run: |
+          if [[ "$PLAYWRIGHT_CACHE_HIT" != "true" ]] || ! compgen -G "$HOME/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell" > /dev/null; then
+            pnpm exec playwright install --only-shell chromium
+          fi
+          CHROME_BIN="$(compgen -G "$HOME/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell" | head -n 1 || true)"
+          if [[ -z "$CHROME_BIN" ]] || ! ldd_out="$(ldd "$CHROME_BIN")" || grep -q 'not found' <<< "$ldd_out"; then
+            pnpm exec playwright install-deps chromium
+          fi
       - run: pnpm e2e e2e/rich-articles.spec.ts e2e/visitor-flow.spec.ts
       - name: Upload specimen browser failures
         if: ${{ failure() }}

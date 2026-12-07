@@ -2,8 +2,13 @@ name: Sync content from Notion
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Twice daily UTC (off-minute to avoid top-of-hour runner queues).
+    # Use workflow_dispatch ("Run workflow") for immediate publishing.
+    - cron: "17 6,18 * * *"
   workflow_dispatch: # the "Sync now" button
+
+permissions:
+  contents: read
 
 # Never let two syncs race for the same files.
 concurrency: sync-content
@@ -12,12 +17,13 @@ jobs:
   sync:
     name: Pull published posts
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           # A push made with the default GITHUB_TOKEN does NOT trigger other
           # workflows, so deploy.yml would never run. Use a fine-grained PAT
-          # scoped to this repo with contents:write.
+          # scoped to this repo with contents:write (rotate before expiry).
           token: ${{ secrets.CONTENT_SYNC_TOKEN }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7

@@ -9,7 +9,7 @@ Posts are written in Notion and published automatically. You never touch git.
 3. Fill in **Excerpt**, **Published** (date), and **Tags**.
 4. Set **Status** → **Published**.
 
-It goes live within ~15 minutes. To publish immediately, open the repo's
+It goes live on the next twice-daily sync. To publish immediately, open the repo's
 **Actions → Sync content from Notion → Run workflow** button; that cuts it to
 about 5 minutes (the CI and deploy floor).
 
@@ -434,7 +434,7 @@ alone and nothing new is published for it.
 
 Notion has no way to say "read this page as of the version I already saw", so
 the check narrows the window rather than closing it: an edit that lands after
-that second read is picked up by the next run, about ten minutes later. What it
+that second read is picked up by the next scheduled sync (or a manual run). What it
 does guarantee is that a body is never published on the strength of a status
 read before the body was fetched.
 
