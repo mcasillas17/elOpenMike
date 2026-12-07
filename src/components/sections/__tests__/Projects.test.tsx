@@ -22,15 +22,15 @@ describe("Projects (home section)", () => {
     render(<Projects />);
     const cards = screen.getAllByRole("article");
     expect(cards.map((card) => card.querySelector("h3")?.textContent)).toEqual([
-      "ClaseNova", "ScoreArc", "WallCrawl", "TuringCare", "WebSnag", "TuringAgent",
+      "TuringAgent", "ClaseNova", "TuringCare", "ScoreArc", "WallCrawl", "WebSnag",
     ]);
-    expect(cards[5]).toHaveTextContent(/A local-first AI agent/);
-    expect(cards[0]).toHaveTextContent("№14");
-    expect(cards[1]).toHaveTextContent("№08");
-    expect(cards[2]).toHaveTextContent("№07");
-    expect(cards[3]).toHaveTextContent("№02");
-    expect(cards[4]).toHaveTextContent("№06");
-    expect(cards[5]).toHaveTextContent("№03");
+    expect(cards[0]).toHaveTextContent(/A local-first AI agent/);
+    expect(cards[0]).toHaveTextContent("№03");
+    expect(cards[1]).toHaveTextContent("№12");
+    expect(cards[2]).toHaveTextContent("№02");
+    expect(cards[3]).toHaveTextContent("№08");
+    expect(cards[4]).toHaveTextContent("№07");
+    expect(cards[5]).toHaveTextContent("№06");
     expect(cards[0].querySelector(".h-64")).toBeInTheDocument();
     expect(cards[1].querySelector(".h-60")).toBeInTheDocument();
     expect(cards[2].querySelector(".h-60")).toBeInTheDocument();

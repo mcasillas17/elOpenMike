@@ -20,7 +20,11 @@ export function SpideyTrigger() {
       aria-label="Toggle web-slinger mode"
       aria-pressed={active}
       title="Toggle Spidey Sense (or Konami code)"
-      onClick={() => window.dispatchEvent(new CustomEvent("spidey:toggle"))}
+      onClick={() =>
+        window.dispatchEvent(
+          new CustomEvent("spidey:toggle", { detail: { trigger: "footer" } }),
+        )
+      }
       className={`pressable inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan ${
         active
           ? "border-spidey-strong bg-spidey/15 text-spidey-strong"

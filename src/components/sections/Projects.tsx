@@ -6,11 +6,11 @@ import { routes } from "@/lib/site";
 
 const SPREAD_LAYOUT = [
   { span: "md:col-span-12", variant: "spotlight" as const },
-  { span: "md:col-span-7", variant: "feature" as const },
-  { span: "md:col-span-5", variant: "feature" as const },
-  { span: "md:col-span-7", variant: "uniform" as const },
-  { span: "md:col-span-5", variant: "uniform" as const },
+  { span: "md:col-span-6", variant: "feature" as const },
+  { span: "md:col-span-6", variant: "feature" as const },
   { span: "md:col-span-12", variant: "wide" as const },
+  { span: "md:col-span-6", variant: "uniform" as const },
+  { span: "md:col-span-6", variant: "uniform" as const },
 ];
 
 export function Projects() {

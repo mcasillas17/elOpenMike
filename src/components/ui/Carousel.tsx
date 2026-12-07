@@ -2,6 +2,18 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
+import { track } from "@/lib/telemetry/client";
+import type { CAROUSEL_DIRECTIONS } from "@/lib/telemetry/events";
+
+function galleryId(prefix: string): string {
+  return (
+    prefix
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 48) || "gallery"
+  );
+}
 
 // Dependency-free image carousel with touch swipe, keyboard arrow navigation,
 // Atmospheric Glass floating controls, and accessible slide announcements.
@@ -24,16 +36,19 @@ export function Carousel({
   const count = images.length;
   if (count === 0) return null;
 
-  const go = (to: number) => setIndex((to + count) % count);
+  const go = (to: number, direction: (typeof CAROUSEL_DIRECTIONS)[number]) => {
+    setIndex((to + count) % count);
+    track({ action: "carousel_step", gallery: galleryId(altPrefix), direction });
+  };
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (count <= 1) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      go(index - 1);
+      go(index - 1, "key");
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      go(index + 1);
+      go(index + 1, "key");
     }
   }
 
@@ -47,7 +62,7 @@ export function Carousel({
     const deltaX = e.clientX - dragStartX.current;
     dragStartX.current = null;
     if (Math.abs(deltaX) >= 40) {
-      go(deltaX < 0 ? index + 1 : index - 1);
+      go(deltaX < 0 ? index + 1 : index - 1, "swipe");
     }
   }
 
@@ -102,7 +117,7 @@ export function Carousel({
         <>
           <button
             type="button"
-            onClick={() => go(index - 1)}
+            onClick={() => go(index - 1, "prev")}
             aria-label="Previous photo"
             aria-describedby={statusId}
             className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
@@ -118,7 +133,7 @@ export function Carousel({
           </button>
           <button
             type="button"
-            onClick={() => go(index + 1)}
+            onClick={() => go(index + 1, "next")}
             aria-label="Next photo"
             aria-describedby={statusId}
             className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web"
@@ -138,7 +153,7 @@ export function Carousel({
                 <button
                   key={src}
                   type="button"
-                  onClick={() => setIndex(i)}
+                  onClick={() => go(i, "dot")}
                   aria-label={`Go to photo ${i + 1}`}
                   aria-current={i === index}
                   aria-describedby={statusId}

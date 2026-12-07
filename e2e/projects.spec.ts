@@ -36,17 +36,16 @@ test("projects index opens a project detail", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("the archive presents fourteen projects and preserves the original issue numbers", async ({ page, request }) => {
+test("the archive presents twelve projects and preserves the original issue numbers", async ({ page, request }) => {
   await page.goto("/projects");
   const cards = page.getByRole("article");
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(12);
   for (const [title, number] of [
-    ["ClaseNova", "14"],
+    ["ClaseNova", "12"],
     ["ScoreArc", "08"], ["WallCrawl", "07"], ["WebSnag", "06"],
     ["Mexican Mom", "05"], ["Thwiply", "04"], ["TuringAgent", "03"],
     ["TuringCare", "02"], ["Light Master", "01"],
-    ["Watchslinger", "13"], ["WebSlinger-CLI", "12"], ["Knights of the Round Table", "11"],
-    ["Panda Path", "10"], ["PrehispanicApp", "09"],
+    ["Watchslinger", "11"], ["WebSlinger-CLI", "10"], ["Knights of the Round Table", "09"],
   ]) {
     await expect(cards.filter({ has: page.getByRole("heading", { name: title, exact: true }) })).toContainText(`№${number}`);
   }
@@ -56,7 +55,7 @@ test("the archive presents fourteen projects and preserves the original issue nu
   expect(xml).toContain("/projects/clasenova</loc>");
   expect(xml).toContain("/projects/scorearc</loc>");
   expect(xml).toContain("/projects/wallcrawl</loc>");
-  for (const slug of ["watchslinger", "webslinger-cli", "coding-skills", "panda-path", "prehispanicapp"]) {
+  for (const slug of ["watchslinger", "webslinger-cli", "coding-skills"]) {
     expect(xml).toContain(`/projects/${slug}</loc>`);
   }
 });
@@ -71,7 +70,7 @@ for (const width of [390, 1440]) {
     const developerTools = page.getByRole("region", { name: "Developer tools", exact: true });
     await expect(products.getByRole("article")).toHaveCount(8);
     await expect(developerTools.getByRole("article")).toHaveCount(3);
-    await expect(page.getByRole("region", { name: "Games", exact: true }).getByRole("article")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "Games", exact: true }).getByRole("article")).toHaveCount(1);
     await expect(developerTools.getByRole("link", { name: "TuringAgent", exact: true })).toHaveCount(0);
     const card = products.getByRole("article").filter({
       has: page.getByRole("heading", { name: "TuringAgent", exact: true }),
@@ -110,8 +109,6 @@ for (const width of [390, 1440]) {
     { slug: "watchslinger", title: "Watchslinger", repo: "Watchslinger" },
     { slug: "webslinger-cli", title: "WebSlinger-CLI", repo: "WebSlinger-CLI" },
     { slug: "coding-skills", title: "Knights of the Round Table", repo: "coding-skills" },
-    { slug: "panda-path", title: "Panda Path", repo: "Panda_Path" },
-    { slug: "prehispanicapp", title: "PrehispanicApp", repo: "PrehispanicApp" },
   ]) {
     test(`${project.title} at ${width}px uses a labelled concept and truthful source link`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

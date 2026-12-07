@@ -1,0 +1,195 @@
+{
+  "uid": "elopenmike-usage",
+  "title": "elOpenMike — Usage & Interactions",
+  "description": "First-party cookieless visitor interaction telemetry from elopenmike.com (Loki / Fly log stream).",
+  "tags": ["elopenmike", "usage", "portfolio"],
+  "editable": true,
+  "timezone": "browser",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Loki datasource",
+        "type": "datasource",
+        "query": "loki",
+        "refresh": 1,
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total tracked actions",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"}[$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Resume downloads",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action | action=\"resume_download\" [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Project opens",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action | action=\"project_open\" [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Spider-Verse toggles",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action, theme | action=\"theme_toggle\" | theme=\"spider-verse\" [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Interactions over time by action",
+      "gridPos": { "x": 0, "y": 4, "w": 16, "h": 8 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (action) (count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action | __error__=\"\" [$__interval]))",
+          "queryType": "range",
+          "legendFormat": "{{action}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": {
+        "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["sum"] },
+        "tooltip": { "mode": "multi" }
+      }
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Resume downloads by placement",
+      "gridPos": { "x": 16, "y": 4, "w": 8, "h": 8 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (placement) (count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action, placement | action=\"resume_download\" | __error__=\"\" [$__range]))",
+          "queryType": "instant",
+          "legendFormat": "{{placement}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Project engagement (opens vs. live demos vs. source)",
+      "gridPos": { "x": 0, "y": 12, "w": 14, "h": 8 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (slug, action) (count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action, slug | action=~\"project_open|project_live_click|project_source_click\" | __error__=\"\" [$__range]))",
+          "queryType": "instant",
+          "legendFormat": "{{slug}} · {{action}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "orientation": "horizontal", "legend": { "displayMode": "list", "placement": "bottom" } }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Theme toggles by mode & trigger",
+      "gridPos": { "x": 14, "y": 12, "w": 10, "h": 8 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (theme, trigger) (count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action, theme, trigger | action=\"theme_toggle\" | __error__=\"\" [$__range]))",
+          "queryType": "instant",
+          "legendFormat": "{{theme}} ({{trigger}})"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "orientation": "horizontal", "displayMode": "lcd" }
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Casefile filters, comedy plays & contact actions",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 7 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (action, category, placement, channel, outcome) (count_over_time({job=\"elopenmike\",event=\"elopenmike_usage\"} | json action, category, placement, channel, outcome | action=~\"casefile_filter|comedy_play|contact_email_click|email_copy|outbound_social_click|experience_expand|code_copy\" | __error__=\"\" [$__range]))",
+          "queryType": "instant",
+          "legendFormat": "{{action}} {{category}}{{placement}}{{channel}}{{outcome}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" }
+    },
+    {
+      "id": 10,
+      "type": "logs",
+      "title": "Recent usage events",
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 7 },
+      "datasource": { "type": "loki", "uid": "${datasource}" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"elopenmike\",event=\"elopenmike_usage\"}",
+          "queryType": "range"
+        }
+      ],
+      "options": { "showTime": true, "sortOrder": "Descending", "prettifyLogMessage": true }
+    }
+  ]
+}

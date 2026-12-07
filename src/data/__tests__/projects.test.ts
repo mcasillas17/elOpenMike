@@ -25,21 +25,19 @@ describe("projects data", () => {
 
   it("curates six featured projects in the approved order", () => {
     expect(featuredProjects.map((project) => project.slug)).toEqual([
-      "clasenova", "scorearc", "wallcrawl", "turingcare", "websnag", "turingagent",
+      "turingagent", "clasenova", "turingcare", "scorearc", "wallcrawl", "websnag",
     ]);
   });
 
-  it("prepends ClaseNova without changing existing archive issue numbers", () => {
-    expect(projects).toHaveLength(14);
+  it("assigns stable archive issue numbers across all twelve projects", () => {
+    expect(projects).toHaveLength(12);
     expect(Object.fromEntries(projects.map((project, index) => [
       project.slug, String(projects.length - index).padStart(2, "0"),
     ]))).toEqual({
-      clasenova: "14",
-      watchslinger: "13",
-      "webslinger-cli": "12",
-      "coding-skills": "11",
-      "panda-path": "10",
-      prehispanicapp: "09",
+      clasenova: "12",
+      watchslinger: "11",
+      "webslinger-cli": "10",
+      "coding-skills": "09",
       scorearc: "08",
       wallcrawl: "07",
       websnag: "06",
@@ -65,7 +63,7 @@ describe("projects data", () => {
     ]))).toEqual({
       products: ["clasenova", "watchslinger", "scorearc", "wallcrawl", "websnag", "thwiply", "turingagent", "turingcare"],
       "developer-tools": ["webslinger-cli", "coding-skills", "mexican-mom"],
-      games: ["panda-path", "prehispanicapp", "light-master"],
+      games: ["light-master"],
     });
   });
 
@@ -75,8 +73,6 @@ describe("projects data", () => {
       ["watchslinger", "https://github.com/mcasillas17/Watchslinger", undefined],
       ["webslinger-cli", "https://github.com/mcasillas17/WebSlinger-CLI", undefined],
       ["coding-skills", "https://github.com/mcasillas17/coding-skills", undefined],
-      ["panda-path", "https://github.com/mcasillas17/Panda_Path", undefined],
-      ["prehispanicapp", "https://github.com/mcasillas17/PrehispanicApp", undefined],
       ["scorearc", "https://github.com/mcasillas17/ScoreArc", "https://www.scorearc.futbol/en/c/world-cup/2026"],
       ["wallcrawl", "https://github.com/mcasillas17/WallCrawl", undefined],
       ["websnag", "https://github.com/mcasillas17/WebSnag", undefined],
@@ -113,8 +109,6 @@ describe("projects data", () => {
     ["watchslinger", "Watchslinger", "2026"],
     ["webslinger-cli", "WebSlinger-CLI", "2026"],
     ["coding-skills", "coding-skills", "2026"],
-    ["panda-path", "Panda_Path", "2018"],
-    ["prehispanicapp", "PrehispanicApp", "2018"],
   ])("gives %s a source-backed year and an explicitly conceptual preview", (slug, repo, year) => {
     const project = getProject(slug);
     expect(project).toMatchObject({

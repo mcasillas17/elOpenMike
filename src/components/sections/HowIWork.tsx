@@ -13,6 +13,9 @@ function EvidenceLink({ href, label }: { href: string; label: string }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${label} opens in a new tab`}
+        data-track-action="evidence_click"
+        data-track-surface="how_i_work"
+        data-track-kind="external"
         className={EVIDENCE_LINK_CLASS}
       >
         {label}
@@ -23,14 +26,26 @@ function EvidenceLink({ href, label }: { href: string; label: string }) {
 
   if (href.endsWith(".pdf")) {
     return (
-      <a href={href} download className={EVIDENCE_LINK_CLASS}>
+      <a
+        href={href}
+        download
+        data-track-action="resume_download"
+        data-track-placement="how_i_work"
+        className={EVIDENCE_LINK_CLASS}
+      >
         {label} <span aria-hidden="true">↓</span>
       </a>
     );
   }
 
   return (
-    <Link href={href} className={EVIDENCE_LINK_CLASS}>
+    <Link
+      href={href}
+      data-track-action="evidence_click"
+      data-track-surface="how_i_work"
+      data-track-kind="internal"
+      className={EVIDENCE_LINK_CLASS}
+    >
       {label} <span aria-hidden="true">→</span>
     </Link>
   );

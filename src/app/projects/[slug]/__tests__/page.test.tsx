@@ -106,16 +106,16 @@ describe("/projects/[slug] detail page", () => {
   it("continues browsing within the current project collection", async () => {
     render(await ProjectDetailPage({ params: Promise.resolve({ slug: "scorearc" }) }));
     const navigation = screen.getByRole("navigation", { name: "More projects" });
-    expect(within(navigation).getByRole("link", { name: /previous project.*Watchslinger/i })).toHaveAttribute("href", "/projects/watchslinger");
+    expect(within(navigation).getByRole("link", { name: /previous project.*TuringCare/i })).toHaveAttribute("href", "/projects/turingcare");
     expect(within(navigation).getByRole("link", { name: /next project.*WallCrawl/i })).toHaveAttribute("href", "/projects/wallcrawl");
     expect(within(navigation).getByRole("link", { name: /back to products/i })).toHaveAttribute("href", "/projects#products");
   });
 
   it("does not wrap the last product into another category", async () => {
-    render(await ProjectDetailPage({ params: Promise.resolve({ slug: "turingcare" }) }));
+    render(await ProjectDetailPage({ params: Promise.resolve({ slug: "thwiply" }) }));
     const navigation = screen.getByRole("navigation", { name: "More projects" });
     expect(within(navigation).queryByRole("link", { name: /next project/i })).not.toBeInTheDocument();
-    expect(within(navigation).getByRole("link", { name: /previous project.*TuringAgent/i })).toBeInTheDocument();
+    expect(within(navigation).getByRole("link", { name: /previous project.*Watchslinger/i })).toBeInTheDocument();
   });
 
   it("calls notFound for an unknown slug (throws)", async () => {

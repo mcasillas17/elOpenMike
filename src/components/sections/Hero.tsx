@@ -69,13 +69,20 @@ export function Hero() {
                   download
                   variant="ghost"
                   aria-label="Download résumé (PDF)"
+                  data-track-action="resume_download"
+                  data-track-placement="hero"
                 >
                   <span className="sm:hidden">Résumé (PDF)</span>
                   <span className="hidden sm:inline">Download résumé (PDF)</span>
                 </ComicButton>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 text-sm">
-                <a className="text-link" href={site.recruitingContact.emailHref}>
+                <a
+                  className="text-link"
+                  href={site.recruitingContact.emailHref}
+                  data-track-action="contact_email_click"
+                  data-track-placement="hero"
+                >
                   Email
                 </a>
                 {github && (
@@ -84,6 +91,9 @@ export function Hero() {
                     href={github}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track-action="outbound_social_click"
+                    data-track-channel="github"
+                    data-track-placement="hero"
                   >
                     GitHub
                   </a>
@@ -94,6 +104,9 @@ export function Hero() {
                     href={linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track-action="outbound_social_click"
+                    data-track-channel="linkedin"
+                    data-track-placement="hero"
                   >
                     LinkedIn
                   </a>

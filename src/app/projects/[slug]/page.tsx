@@ -85,12 +85,26 @@ export default async function ProjectDetailPage({
             {(project.liveUrl || project.repoUrl) && (
               <div className="mt-6 flex flex-wrap gap-3">
                 {project.liveUrl && (
-                  <ComicButton href={project.liveUrl} target="_blank" variant="primary">
+                  <ComicButton
+                    href={project.liveUrl}
+                    target="_blank"
+                    variant="primary"
+                    data-track-action="project_live_click"
+                    data-track-slug={project.slug}
+                    data-track-surface="detail"
+                  >
                     Live demo
                   </ComicButton>
                 )}
                 {project.repoUrl && (
-                  <ComicButton href={project.repoUrl} target="_blank" variant="ghost">
+                  <ComicButton
+                    href={project.repoUrl}
+                    target="_blank"
+                    variant="ghost"
+                    data-track-action="project_source_click"
+                    data-track-slug={project.slug}
+                    data-track-surface="detail"
+                  >
                     View Source
                   </ComicButton>
                 )}
@@ -100,7 +114,11 @@ export default async function ProjectDetailPage({
 
           {project.youtubeId && (
             <div className="mt-8">
-              <YouTubeEmbed youtubeId={project.youtubeId} title={`${project.title} — trailer`} />
+              <YouTubeEmbed
+                youtubeId={project.youtubeId}
+                title={`${project.title} — trailer`}
+                surface="project_detail"
+              />
             </div>
           )}
           {!project.youtubeId && project.images.length > 0 && (

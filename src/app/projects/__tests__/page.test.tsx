@@ -12,7 +12,7 @@ describe("/projects page", () => {
 
   it("renders one card per project, each linked to its detail page", () => {
     render(<ProjectsPage />);
-    expect(screen.getAllByRole("article")).toHaveLength(14);
+    expect(screen.getAllByRole("article")).toHaveLength(12);
     for (const p of projects) {
       expect(
         screen.getByRole("link", { name: p.title }),

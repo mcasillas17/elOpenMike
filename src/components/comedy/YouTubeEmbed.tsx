@@ -2,18 +2,27 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { track } from "@/lib/telemetry/client";
+import type { COMEDY_SURFACES } from "@/lib/telemetry/events";
 
 // Local posters (or a graphic fallback) keep YouTube unloaded until play.
 export function YouTubeEmbed({
   youtubeId,
   title,
   posterSrc,
+  surface = "comedy",
 }: {
   youtubeId: string;
   title: string;
   posterSrc?: string;
+  surface?: (typeof COMEDY_SURFACES)[number];
 }) {
   const [playing, setPlaying] = useState(false);
+
+  function startPlayback() {
+    setPlaying(true);
+    track({ action: "comedy_play", clip: youtubeId, surface });
+  }
 
   return (
     <figure
@@ -36,7 +45,7 @@ export function YouTubeEmbed({
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={startPlayback}
             aria-label={`Play: ${title}`}
             className="group absolute inset-0 block min-h-11 min-w-11 w-full bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-verse-cyan"
           >
@@ -73,6 +82,9 @@ export function YouTubeEmbed({
           href={`https://www.youtube.com/watch?v=${youtubeId}`}
           target="_blank"
           rel="noopener noreferrer"
+          data-track-action="outbound_social_click"
+          data-track-channel="youtube"
+          data-track-placement="comedy"
           className="mt-2 inline-flex min-h-11 min-w-11 items-center gap-2 rounded-[4px] text-sm font-semibold text-web-strong underline decoration-web-strong/50 underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
         >
           Watch on YouTube <span aria-hidden="true">↗</span>
