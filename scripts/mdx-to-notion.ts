@@ -19,8 +19,8 @@
 // round-trip between a read and the write it justified; Notion has no
 // conditional write to close it with. See the migration section of README.md.
 //
-// Pause .github/workflows/sync-content.yml first. That sync runs every ten
-// minutes and removes the content/blog/*.mdx of any post Notion has not
+// Pause .github/workflows/sync-content.yml first. That sync runs twice daily
+// and removes the content/blog/*.mdx of any post Notion has not
 // published — which, mid-migration, means the very file a killed run needs in
 // order to finish its draft. If one does go missing, restore it from git and
 // run this again; the drafts it cannot match to a file are listed at the end.
