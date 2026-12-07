@@ -1,0 +1,49 @@
+# Add this source + transform to your existing Fly.io Grafana/Loki Vector shipper
+# (matching ScoreArc's infra/grafana/fly/shipper.yaml pattern) to stream
+# `elopenmike_usage` events from `logs.elopenmike.>` straight into Loki.
+
+sources:
+  elopenmike:
+    type: nats
+    url: "nats://[fdaa::3]:4223"
+    subject: "logs.elopenmike.>"
+    connection_name: elopenmike-grafana-usage
+    queue: elopenmike-grafana
+    auth:
+      strategy: user_password
+      user_password:
+        user: "SECRET[shipper.org]"
+        password: "SECRET[shipper.fly]"
+
+transforms:
+  elopenmike_usage:
+    type: remap
+    inputs: [elopenmike]
+    drop_on_abort: true
+    drop_on_error: true
+    source: |
+      envelope = object!(parse_json!(string!(.message)))
+      app = string!(envelope.fly.app.name)
+      if app != "elopenmike" { abort }
+      row = object!(parse_json!(string!(envelope.message)))
+      if row.event != "elopenmike_usage" { abort }
+      . = {
+        "job": "elopenmike",
+        "service": string!(row.service),
+        "event": "elopenmike_usage",
+        "action": string!(row.action),
+        "message": encode_json(row)
+      }
+
+sinks:
+  loki:
+    type: loki
+    inputs: [elopenmike_usage]
+    endpoint: "http://127.0.0.1:3100"
+    encoding:
+      codec: text
+    labels:
+      job: "{{ job }}"
+      service: "{{ service }}"
+      event: "{{ event }}"
+      action: "{{ action }}"

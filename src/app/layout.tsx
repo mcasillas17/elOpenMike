@@ -7,6 +7,7 @@ import { SkipLink } from "@/components/layout/SkipLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SpideyMode } from "@/components/spidey/SpideyMode";
 import { Analytics } from "@/components/analytics/Analytics";
+import { TelemetryTracker } from "@/components/analytics/TelemetryTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -48,7 +49,8 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html:
+              "document.documentElement.classList.add('js');try{if(localStorage.getItem('elopenmike:theme')==='spider-verse'){document.documentElement.dataset.spidey='on'}}catch{}",
           }}
         />
         <SkipLink />
@@ -57,6 +59,7 @@ export default function RootLayout({
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <SpideyMode />
+        <TelemetryTracker />
         <Analytics />
       </body>
     </html>

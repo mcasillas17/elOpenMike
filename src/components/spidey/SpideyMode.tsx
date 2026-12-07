@@ -1,10 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useKonami } from "@/lib/useKonami";
+import { track } from "@/lib/telemetry/client";
+import type { THEME_TRIGGERS } from "@/lib/telemetry/events";
+
+type Trigger = (typeof THEME_TRIGGERS)[number];
+
+const STORAGE_KEY = "elopenmike:theme";
+
+function readSpideyOn(): boolean {
+  return (
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.spidey === "on"
+  );
+}
+
+function subscribeSpidey(callback: () => void): () => void {
+  window.addEventListener("spidey:state", callback);
+  return () => window.removeEventListener("spidey:state", callback);
+}
+
+function setSpideyTheme(next: boolean) {
+  if (next) {
+    document.documentElement.dataset.spidey = "on";
+  } else {
+    delete document.documentElement.dataset.spidey;
+  }
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      next ? "spider-verse" : "brand-new-day",
+    );
+  } catch {
+    // Ignore storage restrictions in private browsing.
+  }
+  window.dispatchEvent(new CustomEvent("spidey:state", { detail: next }));
+}
 
 export function SpideyMode() {
-  const [on, setOn] = useState(false);
+  const on = useSyncExternalStore(subscribeSpidey, readSpideyOn, () => false);
   const [toast, setToast] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -15,9 +50,15 @@ export function SpideyMode() {
     }
   }, []);
 
-  const toggle = useCallback(() => {
-    setOn((prev) => {
-      const next = !prev;
+  const toggle = useCallback(
+    (trigger: Trigger = "footer") => {
+      const next = !readSpideyOn();
+      setSpideyTheme(next);
+      track({
+        action: "theme_toggle",
+        theme: next ? "spider-verse" : "brand-new-day",
+        trigger,
+      });
       clearToastTimer();
       if (next) {
         setToast(true);
@@ -25,36 +66,32 @@ export function SpideyMode() {
       } else {
         setToast(false);
       }
-      return next;
-    });
-  }, [clearToastTimer]);
+    },
+    [clearToastTimer],
+  );
 
-  const turnOff = useCallback(() => {
-    setOn(false);
-    setToast(false);
-    clearToastTimer();
-  }, [clearToastTimer]);
+  const turnOff = useCallback(
+    (trigger: Trigger = "escape") => {
+      if (!readSpideyOn()) return;
+      setSpideyTheme(false);
+      track({ action: "theme_toggle", theme: "brand-new-day", trigger });
+      setToast(false);
+      clearToastTimer();
+    },
+    [clearToastTimer],
+  );
 
-  useKonami(toggle);
-
-  useEffect(() => {
-    if (on) {
-      document.documentElement.dataset.spidey = "on";
-    } else {
-      delete document.documentElement.dataset.spidey;
-    }
-    window.dispatchEvent(new CustomEvent("spidey:state", { detail: on }));
-    return () => {
-      delete document.documentElement.dataset.spidey;
-    };
-  }, [on]);
+  const handleKonami = useCallback(() => toggle("konami"), [toggle]);
+  useKonami(handleKonami);
 
   useEffect(() => {
-    function onEvt() {
-      toggle();
+    function onEvt(e: Event) {
+      const detail = (e as CustomEvent<{ trigger?: Trigger } | undefined>)
+        .detail;
+      toggle(detail?.trigger ?? "footer");
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") turnOff();
+      if (e.key === "Escape") turnOff("escape");
     }
     window.addEventListener("spidey:toggle", onEvt);
     window.addEventListener("keydown", onKey);
@@ -86,7 +123,7 @@ export function SpideyMode() {
                 ? "Beyond the Spider-Verse active — click for Brand New Day"
                 : "Brand New Day active — click for Beyond the Spider-Verse"
             }
-            onClick={toggle}
+            onClick={() => toggle("pill")}
             className={`pressable inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 font-display text-xs font-extrabold tracking-wide text-ink shadow-lg backdrop-blur-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
               on
                 ? "border-verse-cyan bg-canvas/90 hover:border-verse-magenta focus-visible:outline-verse-cyan"

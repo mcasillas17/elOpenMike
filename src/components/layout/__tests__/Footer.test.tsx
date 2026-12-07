@@ -18,6 +18,7 @@ describe("Footer", () => {
       "href",
       "mailto:micasillm@gmail.com",
     );
+    expect(screen.queryByRole("link", { name: /rss/i })).not.toBeInTheDocument();
   });
 
   it("opens external links safely in a new tab", () => {

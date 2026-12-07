@@ -3,14 +3,21 @@
 import { useState } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import {
+  getCasefileProjects,
   projects,
   projectCategories,
   type ProjectCategory,
 } from "@/data/projects";
+import { track } from "@/lib/telemetry/client";
 
 export function CasefileArchive() {
   const [selected, setSelected] = useState<"all" | ProjectCategory>("all");
   const total = projects.length;
+
+  function chooseCategory(category: "all" | ProjectCategory) {
+    setSelected(category);
+    track({ action: "casefile_filter", category });
+  }
 
   const visibleCategories =
     selected === "all"
@@ -29,7 +36,7 @@ export function CasefileArchive() {
           <button
             type="button"
             aria-pressed={selected === "all"}
-            onClick={() => setSelected("all")}
+            onClick={() => chooseCategory("all")}
             className={`pressable inline-flex min-h-11 items-center gap-2 rounded-[4px] border-2 px-4 font-display text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web ${
               selected === "all"
                 ? "border-panel-border bg-spidey text-white"
@@ -52,7 +59,7 @@ export function CasefileArchive() {
                 key={category.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelected(category.id)}
+                onClick={() => chooseCategory(category.id)}
                 className={`pressable inline-flex min-h-11 items-center gap-2 rounded-[4px] border-2 px-4 font-display text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web ${
                   active
                     ? "border-panel-border bg-web text-white"
@@ -85,9 +92,7 @@ export function CasefileArchive() {
       </div>
 
       {visibleCategories.map((category) => {
-        const entries = projects.filter(
-          (project) => project.category === category.id,
-        );
+        const entries = getCasefileProjects(category.id);
         return (
           <section
             key={category.id}
@@ -111,16 +116,33 @@ export function CasefileArchive() {
                 const index = projects.indexOf(project);
                 const isLeadProduct =
                   category.id === "products" && catPos === 0;
+                const remainingCount =
+                  category.id === "products"
+                    ? entries.length - 1
+                    : entries.length;
+                const isTrailingOrphan =
+                  !isLeadProduct &&
+                  catPos === entries.length - 1 &&
+                  remainingCount % 2 === 1;
                 return (
                   <ProjectCard
                     key={project.slug}
                     project={project}
                     index={index}
-                    variant={isLeadProduct ? "spotlight" : "uniform"}
+                    variant={
+                      isLeadProduct
+                        ? "spotlight"
+                        : isTrailingOrphan
+                          ? "wide"
+                          : "uniform"
+                    }
                     issueNumber={String(total - index).padStart(2, "0")}
                     headingLevel={3}
+                    surface="casefile"
                     className={
-                      isLeadProduct ? "md:col-span-12" : "md:col-span-6"
+                      isLeadProduct || isTrailingOrphan
+                        ? "md:col-span-12"
+                        : "md:col-span-6"
                     }
                   />
                 );

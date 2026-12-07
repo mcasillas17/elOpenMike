@@ -180,58 +180,6 @@ export const projects: Project[] = [
     images: [],
   },
   {
-    slug: "panda-path",
-    title: "Panda Path",
-    category: "games",
-    summary:
-      "A Unity puzzle game about guiding a panda across a 5x5 grid, collecting bamboo, and making every move count.",
-    cardSummary:
-      "A panda, a 5x5 grid, and a limited number of moves. Find a path to the bamboo.",
-    preview: {
-      kind: "flow",
-      label: "Puzzle mechanic concept",
-      steps: ["Read the grid", "Plan moves", "Collect bamboo"],
-    },
-    year: "2018",
-    tags: ["Game", "Puzzle", "Unity"],
-    stack: ["Unity", "C#"],
-    highlights: [
-      "Guide the panda through compact 5x5 puzzle boards.",
-      "Plan a route that collects bamboo within the level's move limit.",
-      "Play levels defined as text-based layouts, separating board design from movement logic.",
-    ],
-    vision:
-      "Create approachable strategy puzzles where a small board and a simple goal reward thoughtful choices.",
-    repoUrl: "https://github.com/mcasillas17/Panda_Path",
-    images: [],
-  },
-  {
-    slug: "prehispanicapp",
-    title: "PrehispanicApp",
-    category: "games",
-    summary:
-      "A mobile educational game built in Unity that invites players to explore pre-Hispanic cultures through period selection and minigames.",
-    cardSummary:
-      "Explore pre-Hispanic cultures through historical periods and playful minigames.",
-    preview: {
-      kind: "flow",
-      label: "Learning game concept",
-      steps: ["Choose a period", "Explore a culture", "Play"],
-    },
-    year: "2018",
-    tags: ["Game", "Education", "Unity"],
-    stack: ["Unity", "C#", "Mobile"],
-    highlights: [
-      "Choose a historical period as an entry point into the experience.",
-      "Navigate culture-focused activities and minigames.",
-      "Explore Maya-themed gameplay through a touch-friendly mobile game format.",
-    ],
-    vision:
-      "Make cultural curiosity an invitation to play, using interactive experiences to open a door to pre-Hispanic history.",
-    repoUrl: "https://github.com/mcasillas17/PrehispanicApp",
-    images: [],
-  },
-  {
     slug: "scorearc",
     title: "ScoreArc",
     category: "products",
@@ -804,12 +752,12 @@ export function getAllSlugs(): string[] {
 }
 
 export const featuredProjects = [
+  "turingagent",
   "clasenova",
+  "turingcare",
   "scorearc",
   "wallcrawl",
-  "turingcare",
   "websnag",
-  "turingagent",
 ].map(
   (slug) => {
     const project = getProject(slug);
@@ -817,3 +765,36 @@ export const featuredProjects = [
     return project;
   },
 );
+
+// Curated presentation order for /projects (The Casefile): screenshot-backed
+// flagships lead each category while preserving stable №01–№12 issue numbers.
+const CASEFILE_SLUG_ORDER = [
+  "turingagent",
+  "clasenova",
+  "turingcare",
+  "scorearc",
+  "wallcrawl",
+  "websnag",
+  "watchslinger",
+  "thwiply",
+  "coding-skills",
+  "mexican-mom",
+  "webslinger-cli",
+  "light-master",
+] as const;
+
+export function getCasefileProjects(category: ProjectCategory): Project[] {
+  return projects
+    .filter((project) => project.category === category)
+    .sort((a, b) => {
+      const aRank = CASEFILE_SLUG_ORDER.indexOf(
+        a.slug as (typeof CASEFILE_SLUG_ORDER)[number],
+      );
+      const bRank = CASEFILE_SLUG_ORDER.indexOf(
+        b.slug as (typeof CASEFILE_SLUG_ORDER)[number],
+      );
+      const aPos = aRank === -1 ? Number.MAX_SAFE_INTEGER : aRank;
+      const bPos = bRank === -1 ? Number.MAX_SAFE_INTEGER : bRank;
+      return aPos - bPos;
+    });
+}

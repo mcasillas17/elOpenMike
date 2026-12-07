@@ -5,6 +5,15 @@ import { experience, type Role } from "@/data/experience";
 import { site } from "@/lib/site";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { track } from "@/lib/telemetry/client";
+
+function roleSlug(focus: string): string {
+  return focus
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+}
 
 function RoleHeading({
   role,
@@ -80,11 +89,24 @@ export function Experience() {
     collapsibleKeys.every((key) => openKeys.has(key));
 
   function toggleAll() {
-    setOpenKeys(allOpen ? new Set() : new Set(collapsibleKeys));
+    const nextOpen = !allOpen;
+    setOpenKeys(nextOpen ? new Set(collapsibleKeys) : new Set());
+    track({
+      action: "experience_expand",
+      target: nextOpen ? "all" : "collapse_all",
+    });
   }
 
-  function handleToggle(key: string, isOpen: boolean) {
+  function handleToggle(key: string, focus: string, isOpen: boolean) {
     setOpenKeys((prev) => {
+      const wasOpen = prev.has(key);
+      if (isOpen && !wasOpen) {
+        track({
+          action: "experience_expand",
+          target: "role",
+          role: roleSlug(focus),
+        });
+      }
       const next = new Set(prev);
       if (isOpen) next.add(key);
       else next.delete(key);
@@ -108,7 +130,13 @@ export function Experience() {
             2018—NOW
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={site.resumeHref} download variant="secondary">
+            <Button
+              href={site.resumeHref}
+              download
+              variant="secondary"
+              data-track-action="resume_download"
+              data-track-placement="experience"
+            >
               Download résumé (PDF)
             </Button>
             {collapsibleKeys.length > 0 && (
@@ -171,7 +199,7 @@ export function Experience() {
                           key={key}
                           open={isOpen}
                           onToggle={(e) =>
-                            handleToggle(key, e.currentTarget.open)
+                            handleToggle(key, role.focus, e.currentTarget.open)
                           }
                           className="career-details relative rounded-[4px] border border-edge bg-surface/55 px-5 py-4 transition-colors hover:border-panel-border"
                         >

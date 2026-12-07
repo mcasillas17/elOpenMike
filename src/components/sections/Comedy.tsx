@@ -15,6 +15,7 @@ export function Comedy() {
               youtubeId={featured.youtubeId}
               title={featured.title}
               posterSrc={featured.posterSrc}
+              surface="home"
             />
           </div>
         )}

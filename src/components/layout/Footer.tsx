@@ -1,4 +1,4 @@
-import { site, routes } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { SpideyTrigger } from "@/components/spidey/SpideyTrigger";
 
@@ -17,28 +17,32 @@ export function Footer() {
             <a
               href={site.resumeHref}
               download
+              data-track-action="resume_download"
+              data-track-placement="footer"
               className={FOOTER_LINK_CLASS}
             >
               Resume
             </a>
           </li>
-          {site.socials.map((s) => (
-            <li key={s.href}>
-              <a
-                href={s.href}
-                className={FOOTER_LINK_CLASS}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              >
-                {s.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href={routes.feed} className={FOOTER_LINK_CLASS}>
-              RSS
-            </a>
-          </li>
+          {site.socials.map((s) => {
+            const label = s.label.toLowerCase();
+            const isEmail = label === "email";
+            return (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  className={FOOTER_LINK_CLASS}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  data-track-action={isEmail ? "contact_email_click" : "outbound_social_click"}
+                  data-track-channel={isEmail ? undefined : label}
+                  data-track-placement="footer"
+                >
+                  {s.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
         <SpideyTrigger />
       </Container>

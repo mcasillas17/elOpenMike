@@ -8,6 +8,7 @@ import {
   type ComponentProps,
   type ReactElement,
 } from "react";
+import { track } from "@/lib/telemetry/client";
 
 type CopyState = "idle" | "copied" | "error";
 
@@ -63,12 +64,15 @@ export function CodeBlock({ children, className, ...props }: ComponentProps<"pre
 
   async function copyCode() {
     if (timerRef.current) clearTimeout(timerRef.current);
+    const lang = languageFrom(children).toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "code";
     try {
       await navigator.clipboard.writeText(codeRef.current?.textContent ?? "");
       setCopyState("copied");
+      track({ action: "code_copy", language: lang, outcome: "copied" });
       timerRef.current = setTimeout(() => setCopyState("idle"), 2500);
     } catch {
       setCopyState("error");
+      track({ action: "code_copy", language: lang, outcome: "error" });
     }
   }
 

@@ -39,6 +39,9 @@ export function About() {
                 <Link
                   className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-panel-border bg-surface/80 px-3.5 font-medium text-ink transition-colors hover:border-web-strong hover:text-web-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verse-cyan"
                   href={routes.projectDetail(interest.slug)}
+                  data-track-action="project_open"
+                  data-track-slug={interest.slug}
+                  data-track-surface="about"
                 >
                   {interest.label}
                   <span aria-hidden="true" className="text-web-strong">

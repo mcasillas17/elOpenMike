@@ -25,6 +25,7 @@ type Props = {
   variant: ProjectCardVariant;
   issueNumber: string;
   headingLevel: ProjectCardHeadingLevel;
+  surface?: "home" | "casefile";
   className?: string;
 };
 
@@ -48,6 +49,7 @@ export function ProjectCard({
   variant,
   issueNumber,
   headingLevel,
+  surface = "home",
   className = "",
 }: Props) {
   const tint = getTint(project, index);
@@ -60,7 +62,7 @@ export function ProjectCard({
   const isFeatured =
     variant === "large" || variant === "feature" || isSpotlight;
   const isWide = variant === "wide";
-  const label = index === 0 && isFeatured ? "NEW" : undefined;
+  const label = index === 0 ? "NEW" : undefined;
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const topStack = project.stack.slice(0, 4);
 
@@ -119,6 +121,9 @@ export function ProjectCard({
           >
             <Link
               href={routes.projectDetail(project.slug)}
+              data-track-action="project_open"
+              data-track-slug={project.slug}
+              data-track-surface={surface}
               className="after:absolute after:inset-0 after:z-10 after:content-[''] group-hover:text-web-strong"
             >
               {project.title}
@@ -155,6 +160,9 @@ export function ProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-track-action="project_live_click"
+              data-track-slug={project.slug}
+              data-track-surface={surface}
               className="text-link relative z-20"
             >
               Try it live <span aria-hidden="true" className="ml-1">↗</span>

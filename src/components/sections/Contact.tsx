@@ -47,10 +47,20 @@ export function Contact() {
                 roles and the work behind them.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <ComicButton href={site.recruitingContact.emailHref}>
+                <ComicButton
+                  href={site.recruitingContact.emailHref}
+                  data-track-action="contact_email_click"
+                  data-track-placement="contact"
+                >
                   Email me ↗
                 </ComicButton>
-                <a className="text-link text-sm" href={site.resumeHref} download>
+                <a
+                  className="text-link text-sm"
+                  href={site.resumeHref}
+                  download
+                  data-track-action="resume_download"
+                  data-track-placement="contact"
+                >
                   Download résumé (PDF)
                 </a>
               </div>
@@ -63,6 +73,8 @@ export function Contact() {
                 <a
                   className="text-link text-sm font-semibold text-ink sm:text-base"
                   href={site.recruitingContact.emailHref}
+                  data-track-action="contact_email_click"
+                  data-track-placement="contact"
                 >
                   {site.email}
                 </a>

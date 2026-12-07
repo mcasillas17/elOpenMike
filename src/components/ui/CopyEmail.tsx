@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/telemetry/client";
 
 export function CopyEmail({ email }: { email: string }) {
   const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
@@ -18,9 +19,11 @@ export function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setState("copied");
+      track({ action: "email_copy", outcome: "copied" });
       timerRef.current = setTimeout(() => setState("idle"), 2500);
     } catch {
       setState("error");
+      track({ action: "email_copy", outcome: "error" });
     }
   }
 
